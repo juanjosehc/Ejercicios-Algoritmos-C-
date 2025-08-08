@@ -1,0 +1,94 @@
+Sobrecarga
+
+using System;
+
+public class Calculadora
+{
+    // Suma dos enteros
+    public int Sumar(int a, int b)
+    {
+        Console.WriteLine("Ejecutando la suma de dos enteros...");
+        return a + b;
+    }
+
+    // Sobrecarga para sumar tres enteros
+    public int Sumar(int a, int b, int c)
+    {
+        Console.WriteLine("Ejecutando la suma de tres enteros...");
+        return a + b + c;
+    }
+
+    // Sobrecarga para sumar dos doubles
+    public double Sumar(double a, double b)
+    {
+        Console.WriteLine("Ejecutando la suma de dos doubles...");
+        return a + b;
+    }
+}
+
+public class Programa
+{
+    public static void Main()
+    {
+        Calculadora miCalculadora = new Calculadora();
+
+        // El compilador sabe cuál método llamar basado en los argumentos
+        Console.WriteLine($"Resultado 1: {miCalculadora.Sumar(10, 20)}");
+        Console.WriteLine($"Resultado 2: {miCalculadora.Sumar(10, 20, 30)}");
+        Console.WriteLine($"Resultado 3: {miCalculadora.Sumar(12.5, 10.2)}");
+    }
+}
+
+Sobrescritura
+
+using System;
+using System.Collections.Generic;
+
+// Clase Base
+public class Animal
+{
+    public virtual void HacerSonido()
+    {
+        Console.WriteLine("El animal hace un sonido genérico.");
+    }
+}
+
+// Clase Derivada 1
+public class Perro : Animal
+{
+    public override void HacerSonido()
+    {
+        Console.WriteLine("El perro hace: ¡Guau! ¡Guau!");
+    }
+}
+
+// Clase Derivada 2
+public class Gato : Animal
+{
+    public override void HacerSonido()
+    {
+        Console.WriteLine("El gato hace: ¡Miau!");
+    }
+}
+
+public class Programa
+{
+    public static void Main()
+    {
+        // Creamos una lista de Animales
+        List<Animal> misAnimales = new List<Animal>();
+
+        // Agregamos diferentes tipos de animales a la misma lista
+        misAnimales.Add(new Animal());
+        misAnimales.Add(new Perro()); // Un Perro ES UN Animal
+        misAnimales.Add(new Gato());  // Un Gato ES UN Animal
+
+        // Recorremos la lista y llamamos al mismo método en cada objeto
+        foreach (Animal animal in misAnimales)
+        {
+            // El polimorfismo en acción:
+            // C# determina en tiempo de ejecución qué versión de HacerSonido() llamar.
+            animal.HacerSonido();
+        }
+    }
+}
