@@ -1,0 +1,23 @@
+@model SalesManagementApp.Models.Venta
+@{ ViewData["Title"] = "Crear Venta"; }
+<h2>Crear Venta</h2>
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="Fecha" class="form-label"></label>
+        <input asp-for="Fecha" class="form-control" />
+        <span asp-validation-for="Fecha" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ClienteId" class="form-label">Cliente</label>
+        <select asp-for="ClienteId" class="form-select" asp-items="@(new SelectList(ViewData["ClienteId"] as System.Collections.IEnumerable, "Value", "Text"))"></select>
+        <span asp-validation-for="ClienteId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Total" class="form-label"></label>
+        <input asp-for="Total" class="form-control" />
+        <small class="text-muted">Se recalcula al agregar Detalle de Ventas.</small>
+    </div>
+    <button class="btn btn-success" type="submit">Guardar</button>
+    <a class="btn btn-secondary" asp-action="Index">Volver</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

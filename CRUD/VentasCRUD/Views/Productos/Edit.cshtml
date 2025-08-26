@@ -1,0 +1,27 @@
+@model SalesManagementApp.Models.Producto
+@{ ViewData["Title"] = "Editar Producto"; }
+<h2>Editar Producto</h2>
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="ProductoId" />
+
+    <div class="mb-3">
+        <label asp-for="Nombre" class="form-label"></label>
+        <input asp-for="Nombre" class="form-control" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Precio" class="form-label"></label>
+        <input asp-for="Precio" class="form-control" />
+        <span asp-validation-for="Precio" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Stock" class="form-label"></label>
+        <input asp-for="Stock" class="form-control" />
+        <span asp-validation-for="Stock" class="text-danger"></span>
+    </div>
+    <button class="btn btn-primary" type="submit">Actualizar</button>
+    <a class="btn btn-secondary" asp-action="Index">Volver</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

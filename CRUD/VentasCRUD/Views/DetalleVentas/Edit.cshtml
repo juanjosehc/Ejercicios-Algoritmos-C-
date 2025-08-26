@@ -1,0 +1,22 @@
+@model SalesManagementApp.Models.DetalleVenta
+@{ ViewData["Title"] = "Agregar Detalle"; }
+<h2>Agregar Detalle</h2>
+<form asp-action="Edit" method="post">
+    <div class="mb-3">
+        <label asp-for="VentaId" class="form-label">Venta</label>
+        <select asp-for="VentaId" class="form-select" asp-items="@(new SelectList(ViewData["VentaId"] as System.Collections.IEnumerable, "Value", "Text"))"></select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ProductoId" class="form-label">Producto</label>
+        <select asp-for="ProductoId" class="form-select" asp-items="@(new SelectList(ViewData["ProductoId"] as System.Collections.IEnumerable, "Value", "Text"))"></select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Cantidad" class="form-label"></label>
+        <input asp-for="Cantidad" class="form-control" />
+        <span asp-validation-for="Cantidad" class="text-danger"></span>
+    </div>
+    <button class="btn btn-success" type="submit">Guardar</button>
+    <a class="btn btn-secondary" asp-action="Index">Volver</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
+<input type="hidden" asp-for="DetalleVentaId" />

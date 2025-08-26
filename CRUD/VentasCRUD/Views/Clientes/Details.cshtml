@@ -1,0 +1,10 @@
+@model SalesManagementApp.Models.Cliente
+@{ ViewData["Title"] = "Detalles Cliente"; }
+<h2>Detalles Cliente</h2>
+<dl class="row">
+<dt class="col-sm-3">ID</dt><dd class="col-sm-9">@Model.ClienteId</dd>
+<dt class="col-sm-3">Nombre</dt><dd class="col-sm-9">@Model.Nombre</dd>
+<dt class="col-sm-3">Dirección</dt><dd class="col-sm-9">@Model.Direccion</dd>
+<dt class="col-sm-3">Teléfono</dt><dd class="col-sm-9">@Model.Telefono</dd>
+</dl>
+<a class="btn btn-secondary" asp-action="Index">Volver</a>

@@ -1,0 +1,14 @@
+@{
+    ViewData["Title"] = "Inicio";
+}
+<div class="text-center">
+    <h1 class="display-5">CRUD .NET 6 + EF Core + SQL Server</h1>
+    <p class="lead">Proyecto base para Productos, Clientes, Ventas y Detalle de Ventas.</p>
+    <hr />
+    <div class="d-flex gap-2 justify-content-center">
+        <a class="btn btn-primary" asp-controller="Productos" asp-action="Index">Productos</a>
+        <a class="btn btn-primary" asp-controller="Clientes" asp-action="Index">Clientes</a>
+        <a class="btn btn-primary" asp-controller="Ventas" asp-action="Index">Ventas</a>
+        <a class="btn btn-primary" asp-controller="DetalleVentas" asp-action="Index">Detalle Ventas</a>
+    </div>
+</div>

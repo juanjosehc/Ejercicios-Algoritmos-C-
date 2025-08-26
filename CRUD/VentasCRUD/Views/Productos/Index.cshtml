@@ -1,0 +1,19 @@
+@model IEnumerable<SalesManagementApp.Models.Producto>
+@{ ViewData["Title"] = "Producto"; }
+<h2>Producto</h2>
+<p><a class="btn btn-success" asp-action="Create">Crear</a></p>
+<table class="table table-striped">
+    <thead><tr><th>ID</th><th>Nombre</th><th>Precio</th><th>Stock</th><th></th></tr></thead>
+    <tbody>
+@foreach (var item in Model) {
+    <tr>
+        <td>@item.ProductoId</td><td>@item.Nombre</td><td>@item.Precio</td><td>@item.Stock</td>
+        <td class="text-end">
+            <a class="btn btn-sm btn-primary" asp-action="Edit" asp-route-id="@item.ProductoId">Editar</a>
+            <a class="btn btn-sm btn-info" asp-action="Details" asp-route-id="@item.ProductoId">Detalles</a>
+            <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@item.ProductoId">Eliminar</a>
+        </td>
+    </tr>
+}
+    </tbody>
+</table>
