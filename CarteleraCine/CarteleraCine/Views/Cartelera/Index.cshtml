@@ -1,0 +1,154 @@
+﻿@model X.PagedList.IPagedList<CarteleraCine.Models.Pelicula>
+@using X.PagedList.Mvc.Core;
+@using X.PagedList.Web.Common;
+
+@{
+    ViewData["Title"] = "Cartelera de Cine";
+}
+
+<style>
+    /* Estilos para el sistema de calificación por estrellas */
+    .rating {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: center;
+        gap: 0.1rem;
+        /* FIX DEFINITIVO: Forzamos una altura mínima para el contenedor */
+        min-height: 2.5rem;
+    }
+
+        .rating > input {
+            display: none;
+        }
+
+        .rating > label {
+            position: relative;
+            width: 1.5em;
+            font-size: 1.5rem;
+            color: #FFD700;
+            cursor: pointer;
+            line-height: 1.2;
+        }
+
+            .rating > label::before {
+                content: "\2605";
+                position: absolute;
+                opacity: 0;
+            }
+
+            .rating > label:hover:before,
+            .rating > label:hover ~ label:before {
+                opacity: 1 !important;
+            }
+
+        .rating > input:checked ~ label:before {
+            opacity: 1;
+        }
+
+        .rating:hover > input:checked ~ label:before {
+            opacity: 0.4;
+        }
+
+    .card-img-top {
+        width: 100%;
+        height: 450px;
+        object-fit: cover;
+    }
+
+    .card {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .card-body {
+        flex-grow: 1;
+    }
+
+</style>
+
+<div class="container">
+    <h1 class="my-4 text-center">@ViewData["Title"]</h1>
+
+    <!-- Formulario de Filtro -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card card-body">
+                <form asp-action="Index" method="get" class="row g-3 align-items-center">
+                    <div class="col-md-5">
+                        <input type="text" name="busqueda" value="@ViewBag.BusquedaActual" class="form-control" placeholder="Buscar por título..." />
+                    </div>
+                    <div class="col-md-5">
+                        <select name="genero" class="form-select" asp-items="@(new SelectList(ViewBag.Generos))">
+                            <option value="">Todos los géneros</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 d-grid">
+                        <button type="submit" class="btn btn-primary">Filtrar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificaciones -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Listado de Películas -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card shadow-sm">
+                    <img src="@(item.PosterURL ?? "https://placehold.co/300x450/cccccc/000000?text=No+Disponible")" class="card-img-top" alt="Póster de @item.Titulo">
+                    <div class="card-body">
+                        <h5 class="card-title">@Html.DisplayFor(modelItem => item.Titulo)</h5>
+                        <p class="card-text"><small class="text-muted"><strong>Director:</strong> @Html.DisplayFor(modelItem => item.Director)</small></p>
+                        <p class="card-text"><small class="text-muted"><strong>Género:</strong> @Html.DisplayFor(modelItem => item.Genero)</small></p>
+                        <p class="card-text">@Html.DisplayFor(modelItem => item.Sinopsis)</p>
+                    </div>
+                    <div class="card-footer text-center">
+                        <h6 class="mb-2">Calificar esta película</h6>
+                        <form asp-action="Calificar" method="post">
+                            <input type="hidden" name="peliculaId" value="@item.Id" />
+                            <div class="rating mb-2">
+                                <input type="radio" id="star5-@item.Id" name="puntuacion" value="5" /><label for="star5-@item.Id" title="5 estrellas"></label>
+                                <input type="radio" id="star4-@item.Id" name="puntuacion" value="4" /><label for="star4-@item.Id" title="4 estrellas"></label>
+                                <input type="radio" id="star3-@item.Id" name="puntuacion" value="3" /><label for="star3-@item.Id" title="3 estrellas"></label>
+                                <input type="radio" id="star2-@item.Id" name="puntuacion" value="2" /><label for="star2-@item.Id" title="2 estrellas"></label>
+                                <input type="radio" id="star1-@item.Id" name="puntuacion" value="1" /><label for="star1-@item.Id" title="1 estrella"></label>
+                            </div>
+                            <button type="submit" class="btn btn-warning btn-sm">Enviar Calificación</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Controles de Paginación -->
+    <div class="d-flex justify-content-center mt-4">
+        @Html.PagedListPager(Model, page => Url.Action("Index",
+        new { page, busqueda = ViewBag.BusquedaActual, genero = ViewBag.GeneroActual }),
+                new PagedListRenderOptions
+                {
+                    LiElementClasses = new string[] { "page-item" },
+                    PageClasses = new string[] { "page-link" },
+                    ContainerDivClasses = new string[] { "pagination" }
+                })
+    </div>
+</div>
+

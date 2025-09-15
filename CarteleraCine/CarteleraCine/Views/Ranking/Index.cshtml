@@ -1,0 +1,47 @@
+﻿@model IEnumerable<CarteleraCine.Models.Pelicula>
+
+@{
+    ViewData["Title"] = "Top 5 Películas Mejor Calificadas";
+    int rank = 1;
+}
+
+<div class="container">
+    <h1 class="my-4 text-center">@ViewData["Title"]</h1>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            Aún no hay suficientes calificaciones para mostrar un ranking. ¡Sé el primero en calificar una película!
+        </div>
+    }
+    else
+    {
+        <div class="list-group">
+            @foreach (var item in Model)
+            {
+                <div class="list-group-item list-group-item-action flex-column align-items-start mb-3 shadow-sm">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h4 class="mb-1">
+                            <span class="badge bg-primary rounded-pill me-2">#@rank</span> @item.Titulo
+                        </h4>
+                        <h5 class="text-warning">
+                            <i class="fas fa-star"></i> @item.CalificacionPromedio.ToString("0.00")
+                        </h5>
+                    </div>
+                    <p class="mb-1">@item.Sinopsis</p>
+                    <small><strong>Director:</strong> @item.Director | <strong>Género:</strong> @item.Genero</small>
+                </div>
+                rank++;
+            }
+        </div>
+    }
+
+    <div class="text-center mt-4">
+        <a asp-controller="Cartelera" asp-action="Index" class="btn btn-secondary">Volver a la Cartelera</a>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Se agrega Font Awesome para el ícono de estrella -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+}
