@@ -1,47 +1,135 @@
-﻿@model IEnumerable<CarteleraCine.Models.Pelicula>
+﻿@model IEnumerable<CarteleraCine.ViewModels.RankingViewModel>
 
 @{
-    ViewData["Title"] = "Top 5 Películas Mejor Calificadas";
-    int rank = 1;
+    ViewData["Title"] = "Películas Mejor Calificadas";
 }
 
-<div class="container">
-    <h1 class="my-4 text-center">@ViewData["Title"]</h1>
+<style>
+    .ranking-container {
+        max-width: 900px;
+        margin: auto;
+        padding: 2rem;
+        background-color: #f8f9fa;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        text-align: center;
+    }
 
-    @if (!Model.Any())
+    .chart-container {
+        display: flex;
+        justify-content: space-around;
+        align-items: flex-end; /* Alinea las barras en la parte inferior */
+        height: 350px; /* Altura fija para el área del gráfico */
+        border-left: 2px solid #ccc;
+        border-bottom: 2px solid #ccc;
+        padding: 1rem 0;
+        margin-top: 2rem;
+    }
+
+    .bar-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 18%; /* Ancho de cada columna de barra */
+        height: 100%;
+        justify-content: flex-end; /* Alinea la barra en la parte inferior */
+    }
+
+    .bar {
+        width: 60%;
+        background: linear-gradient(to top, #007bff, #00bfff);
+        border-radius: 5px 5px 0 0;
+        transition: height 0.5s ease-out;
+        position: relative; /* Para el tooltip */
+        cursor: pointer;
+    }
+
+        .bar:hover {
+            opacity: 0.8;
+        }
+
+    /* Colores diferentes para cada barra */
+    .bar-wrapper:nth-child(1) .bar {
+        background: linear-gradient(to top, #ffc107, #ffeb3b);
+    }
+    /* Oro */
+    .bar-wrapper:nth-child(2) .bar {
+        background: linear-gradient(to top, #adb5bd, #e9ecef);
+    }
+    /* Plata */
+    .bar-wrapper:nth-child(3) .bar {
+        background: linear-gradient(to top, #cd7f32, #f0e68c);
+    }
+    /* Bronce */
+    .bar-wrapper:nth-child(4) .bar {
+        background: linear-gradient(to top, #28a745, #90ee90);
+    }
+    /* Verde */
+    .bar-wrapper:nth-child(5) .bar {
+        background: linear-gradient(to top, #dc3545, #f08080);
+    }
+    /* Rojo */
+
+
+    .movie-title {
+        margin-top: 10px;
+        font-weight: bold;
+        font-size: 0.9rem;
+        word-wrap: break-word; /* Evita que los títulos largos rompan el diseño */
+    }
+
+    .tooltip-text {
+        visibility: hidden;
+        width: 160px;
+        background-color: #333;
+        color: #fff;
+        text-align: center;
+        border-radius: 6px;
+        padding: 8px;
+        position: absolute;
+        z-index: 1;
+        bottom: 105%; /* Posición sobre la barra */
+        left: 50%;
+        margin-left: -80px; /* Centrar el tooltip */
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    .bar:hover .tooltip-text {
+        visibility: visible;
+        opacity: 1;
+    }
+
+</style>
+
+<div class="ranking-container">
+    <h1>Películas Mejor Calificadas</h1>
+    <p class="lead">Este es el top 5 según los votos de nuestros usuarios.</p>
+
+    @if (Model.Any())
     {
-        <div class="alert alert-info text-center">
-            Aún no hay suficientes calificaciones para mostrar un ranking. ¡Sé el primero en calificar una película!
+        <div class="chart-container">
+            @foreach (var pelicula in Model)
+            {
+                // La altura de la barra es un porcentaje de la calificación máxima (5)
+                var barHeight = (pelicula.CalificacionPromedio / 5.0) * 100;
+
+                <div class="bar-wrapper">
+                    <div class="bar" style="height: @(barHeight)%;">
+                        <div class="tooltip-text">
+                            <strong>@pelicula.CalificacionPromedio.ToString("0.0") ★</strong>
+                            <br />
+                            (@pelicula.TotalVotos votos)
+                        </div>
+                    </div>
+                    <div class="movie-title">@pelicula.Titulo</div>
+                </div>
+            }
         </div>
     }
     else
     {
-        <div class="list-group">
-            @foreach (var item in Model)
-            {
-                <div class="list-group-item list-group-item-action flex-column align-items-start mb-3 shadow-sm">
-                    <div class="d-flex w-100 justify-content-between">
-                        <h4 class="mb-1">
-                            <span class="badge bg-primary rounded-pill me-2">#@rank</span> @item.Titulo
-                        </h4>
-                        <h5 class="text-warning">
-                            <i class="fas fa-star"></i> @item.CalificacionPromedio.ToString("0.00")
-                        </h5>
-                    </div>
-                    <p class="mb-1">@item.Sinopsis</p>
-                    <small><strong>Director:</strong> @item.Director | <strong>Género:</strong> @item.Genero</small>
-                </div>
-                rank++;
-            }
-        </div>
+        <p class="mt-5">Aún no hay suficientes calificaciones para mostrar un ranking. ¡Sé el primero en votar!</p>
     }
-
-    <div class="text-center mt-4">
-        <a asp-controller="Cartelera" asp-action="Index" class="btn btn-secondary">Volver a la Cartelera</a>
-    </div>
 </div>
 
-@section Scripts {
-    <!-- Se agrega Font Awesome para el ícono de estrella -->
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
-}

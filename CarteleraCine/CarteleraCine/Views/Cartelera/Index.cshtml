@@ -1,154 +1,168 @@
 ﻿@model X.PagedList.IPagedList<CarteleraCine.Models.Pelicula>
-@using X.PagedList.Mvc.Core;
-@using X.PagedList.Web.Common;
+@using X.PagedList.Mvc.Core
+@using X.PagedList.Web.Common
 
 @{
-    ViewData["Title"] = "Cartelera de Cine";
+    ViewData["Title"] = "Cartelera";
 }
 
 <style>
-    /* Estilos para el sistema de calificación por estrellas */
-    .rating {
-        display: flex;
-        flex-direction: row-reverse;
-        justify-content: center;
-        gap: 0.1rem;
-        /* FIX DEFINITIVO: Forzamos una altura mínima para el contenedor */
-        min-height: 2.5rem;
-    }
-
-        .rating > input {
-            display: none;
-        }
-
-        .rating > label {
-            position: relative;
-            width: 1.5em;
-            font-size: 1.5rem;
-            color: #FFD700;
-            cursor: pointer;
-            line-height: 1.2;
-        }
-
-            .rating > label::before {
-                content: "\2605";
-                position: absolute;
-                opacity: 0;
-            }
-
-            .rating > label:hover:before,
-            .rating > label:hover ~ label:before {
-                opacity: 1 !important;
-            }
-
-        .rating > input:checked ~ label:before {
-            opacity: 1;
-        }
-
-        .rating:hover > input:checked ~ label:before {
-            opacity: 0.4;
-        }
-
-    .card-img-top {
-        width: 100%;
-        height: 450px;
-        object-fit: cover;
-    }
-
-    .card {
-        height: 100%;
+    /* Estilos para las tarjetas de películas */
+    .movie-card {
+        transition: transform .2s ease-in-out, box-shadow .2s ease-in-out;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        overflow: hidden; /* Asegura que el contenido no se salga de los bordes redondeados */
+        height: 100%; /* Hace que todas las tarjetas tengan la misma altura en una fila */
         display: flex;
         flex-direction: column;
     }
 
-    .card-body {
-        flex-grow: 1;
+        .movie-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+    .movie-poster {
+        width: 100%;
+        aspect-ratio: 2 / 3; /* Proporción común para pósteres de películas */
+        object-fit: cover; /* Asegura que la imagen cubra el área sin deformarse */
+        background-color: #000;
     }
 
+    .card-body-custom {
+        flex-grow: 1; /* Permite que esta sección ocupe el espacio sobrante */
+        display: flex;
+        flex-direction: column;
+    }
+
+    .card-text {
+        flex-grow: 1; /* Empuja el formulario de calificación hacia abajo */
+    }
+
+    /* Estilos para el sistema de calificación por estrellas */
+    .rating-stars {
+        display: inline-block;
+        direction: rtl; /* Pinta las estrellas de derecha a izquierda */
+        text-align: left;
+        min-height: 28px; /* FIX: Altura mínima para evitar que el botón se superponga */
+    }
+
+        .rating-stars input[type="radio"] {
+            display: none; /* Oculta los botones de radio reales */
+        }
+
+        .rating-stars label {
+            color: #ddd;
+            font-size: 28px;
+            cursor: pointer;
+            -webkit-text-stroke: 1px #888;
+            padding: 0 2px;
+            transition: color 0.2s;
+        }
+
+            .rating-stars label:before {
+                content: '★';
+            }
+
+            .rating-stars input[type="radio"]:checked ~ label,
+            .rating-stars label:hover,
+            .rating-stars label:hover ~ label {
+                color: #ffc107; /* Color amarillo al pasar el mouse y al seleccionar */
+                -webkit-text-stroke: 1px #c89a0a;
+            }
 </style>
 
-<div class="container">
-    <h1 class="my-4 text-center">@ViewData["Title"]</h1>
 
-    <!-- Formulario de Filtro -->
-    <div class="row mb-4">
-        <div class="col-md-12">
-            <div class="card card-body">
-                <form asp-action="Index" method="get" class="row g-3 align-items-center">
-                    <div class="col-md-5">
-                        <input type="text" name="busqueda" value="@ViewBag.BusquedaActual" class="form-control" placeholder="Buscar por título..." />
-                    </div>
-                    <div class="col-md-5">
-                        <select name="genero" class="form-select" asp-items="@(new SelectList(ViewBag.Generos))">
-                            <option value="">Todos los géneros</option>
-                        </select>
-                    </div>
-                    <div class="col-md-2 d-grid">
-                        <button type="submit" class="btn btn-primary">Filtrar</button>
-                    </div>
-                </form>
-            </div>
+<h1>Cartelera de Cine</h1>
+<p>Explora las películas disponibles, filtra por género o busca por título.</p>
+
+<!-- Formulario de Búsqueda y Filtro -->
+<form asp-controller="Cartelera" asp-action="Index" method="get" class="mb-4">
+    <div class="row g-3 align-items-center">
+        <div class="col-sm-6">
+            <input type="text" name="busqueda" class="form-control" placeholder="Buscar por título..." value="@ViewBag.BusquedaActual">
+        </div>
+        <div class="col-sm-4">
+            <select name="genero" class="form-select" onchange="this.form.submit()">
+                <option value="">Todos los géneros</option>
+                @foreach (var g in ViewBag.Generos)
+                {
+                    <option value="@g" selected="@(g == ViewBag.GeneroActual)">@g</option>
+                }
+            </select>
+        </div>
+        <div class="col-sm-2">
+            <button type="submit" class="btn btn-primary w-100">Buscar</button>
         </div>
     </div>
+</form>
 
-    <!-- Notificaciones -->
-    @if (TempData["Success"] != null)
-    {
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            @TempData["Success"]
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    }
-    @if (TempData["Error"] != null)
-    {
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            @TempData["Error"]
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    }
+<!-- Alertas para el usuario (éxito o error al calificar) -->
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @TempData["Success"]
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger" role="alert">
+        @TempData["Error"]
+    </div>
+}
 
-    <!-- Listado de Películas -->
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-        @foreach (var item in Model)
-        {
-            <div class="col">
-                <div class="card shadow-sm">
-                    <img src="@(item.PosterURL ?? "https://placehold.co/300x450/cccccc/000000?text=No+Disponible")" class="card-img-top" alt="Póster de @item.Titulo">
-                    <div class="card-body">
-                        <h5 class="card-title">@Html.DisplayFor(modelItem => item.Titulo)</h5>
-                        <p class="card-text"><small class="text-muted"><strong>Director:</strong> @Html.DisplayFor(modelItem => item.Director)</small></p>
-                        <p class="card-text"><small class="text-muted"><strong>Género:</strong> @Html.DisplayFor(modelItem => item.Genero)</small></p>
-                        <p class="card-text">@Html.DisplayFor(modelItem => item.Sinopsis)</p>
-                    </div>
-                    <div class="card-footer text-center">
-                        <h6 class="mb-2">Calificar esta película</h6>
-                        <form asp-action="Calificar" method="post">
-                            <input type="hidden" name="peliculaId" value="@item.Id" />
-                            <div class="rating mb-2">
-                                <input type="radio" id="star5-@item.Id" name="puntuacion" value="5" /><label for="star5-@item.Id" title="5 estrellas"></label>
-                                <input type="radio" id="star4-@item.Id" name="puntuacion" value="4" /><label for="star4-@item.Id" title="4 estrellas"></label>
-                                <input type="radio" id="star3-@item.Id" name="puntuacion" value="3" /><label for="star3-@item.Id" title="3 estrellas"></label>
-                                <input type="radio" id="star2-@item.Id" name="puntuacion" value="2" /><label for="star2-@item.Id" title="2 estrellas"></label>
-                                <input type="radio" id="star1-@item.Id" name="puntuacion" value="1" /><label for="star1-@item.Id" title="1 estrella"></label>
+
+<!-- Grid de Películas -->
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+    @foreach (var pelicula in Model)
+    {
+        <div class="col">
+            <div class="card movie-card">
+                <!-- Imagen del Póster -->
+                <img src="@pelicula.PosterURL"
+                     class="card-img-top movie-poster"
+                     alt="Póster de @pelicula.Titulo"
+                     onerror="this.onerror=null; this.src='https://placehold.co/400x600/000000/FFFFFF?text=@(Uri.EscapeDataString(pelicula.Titulo))'" />
+
+                <div class="card-body card-body-custom">
+                    <h5 class="card-title">@pelicula.Titulo</h5>
+                    <h6 class="card-subtitle mb-2 text-muted"><strong>Director:</strong> @pelicula.Director</h6>
+                    <p class="mb-2"><strong>Género:</strong> @pelicula.Genero</p>
+                    <p class="card-text">@pelicula.Sinopsis</p>
+
+                    <!-- Formulario de Calificación -->
+                    <div class="mt-auto pt-3 border-top">
+                        <form asp-controller="Cartelera" asp-action="Calificar" method="post">
+                            <input type="hidden" name="peliculaId" value="@pelicula.Id" />
+                            <div class="text-center">
+                                <p class="mb-1"><strong>Calificar esta película</strong></p>
+                                <div class="rating-stars">
+                                    <input type="radio" id="star5-@pelicula.Id" name="puntuacion" value="5" /><label for="star5-@pelicula.Id"></label>
+                                    <input type="radio" id="star4-@pelicula.Id" name="puntuacion" value="4" /><label for="star4-@pelicula.Id"></label>
+                                    <input type="radio" id="star3-@pelicula.Id" name="puntuacion" value="3" /><label for="star3-@pelicula.Id"></label>
+                                    <input type="radio" id="star2-@pelicula.Id" name="puntuacion" value="2" /><label for="star2-@pelicula.Id"></label>
+                                    <input type="radio" id="star1-@pelicula.Id" name="puntuacion" value="1" /><label for="star1-@pelicula.Id"></label>
+                                </div>
+                                <div class="mt-2">
+                                    <button type="submit" class="btn btn-warning btn-sm">Enviar Calificación</button>
+                                </div>
                             </div>
-                            <button type="submit" class="btn btn-warning btn-sm">Enviar Calificación</button>
                         </form>
                     </div>
                 </div>
             </div>
-        }
-    </div>
+        </div>
+    }
+</div>
 
-    <!-- Controles de Paginación -->
-    <div class="d-flex justify-content-center mt-4">
-        @Html.PagedListPager(Model, page => Url.Action("Index",
-        new { page, busqueda = ViewBag.BusquedaActual, genero = ViewBag.GeneroActual }),
-                new PagedListRenderOptions
-                {
-                    LiElementClasses = new string[] { "page-item" },
-                    PageClasses = new string[] { "page-link" },
-                    ContainerDivClasses = new string[] { "pagination" }
-                })
-    </div>
+<!-- Controles de Paginación -->
+<div class="mt-5 d-flex justify-content-center">
+    @Html.PagedListPager(Model, page => Url.Action("Index", new { page, busqueda = ViewBag.BusquedaActual, genero = ViewBag.GeneroActual }), new PagedListRenderOptions
+    {
+        LiElementClasses = new string[] { "page-item" },
+        PageClasses = new string[] { "page-link" },
+        UlElementClasses = new string[] { "pagination" }
+        })
 </div>
 
