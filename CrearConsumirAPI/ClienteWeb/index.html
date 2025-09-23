@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Productos API</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        .modal {
+            transition: opacity 0.3s ease;
+        }
+        /* Custom styles for loader */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="mb-8">
+            <h1 class="text-4xl font-bold text-gray-900">Gestor de Productos</h1>
+            <p class="text-gray-600 mt-2">Interfaz web para interactuar con la API de Productos.</p>
+        </header>
+
+        <!-- Formulario para agregar productos -->
+        <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+            <h2 class="text-2xl font-semibold mb-4">Agregar Nuevo Producto</h2>
+            <form id="add-product-form" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+                <div>
+                    <label for="name" class="block text-sm font-medium text-gray-700">Nombre del Producto</label>
+                    <input type="text" id="name" name="name" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2">
+                </div>
+                <div>
+                    <label for="price" class="block text-sm font-medium text-gray-700">Precio</label>
+                    <input type="number" id="price" name="price" step="0.01" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2">
+                </div>
+                <button type="submit" class="bg-indigo-600 text-white font-bold py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 w-full md:w-auto">
+                    Crear Producto
+                </button>
+            </form>
+        </div>
+
+        <!-- Tabla de productos -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+             <div class="flex justify-between items-center p-4 border-b">
+                <h2 class="text-2xl font-semibold">Inventario Actual</h2>
+                <div id="loader" class="loader hidden"></div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nombre</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Precio</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="product-table-body" class="bg-white divide-y divide-gray-200">
+                        <!-- Las filas de productos se insertarán aquí con JavaScript -->
+                    </tbody>
+                </table>
+                 <p id="error-message" class="text-red-500 text-center p-4 hidden"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para editar producto -->
+    <div id="edit-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden modal-backdrop">
+        <div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-md m-4 modal">
+            <h2 class="text-2xl font-semibold mb-4">Editar Producto</h2>
+            <form id="edit-product-form">
+                <input type="hidden" id="edit-id">
+                <div class="mb-4">
+                    <label for="edit-name" class="block text-sm font-medium text-gray-700">Nombre</label>
+                    <input type="text" id="edit-name" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2">
+                </div>
+                <div class="mb-4">
+                    <label for="edit-price" class="block text-sm font-medium text-gray-700">Precio</label>
+                    <input type="number" id="edit-price" step="0.01" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2">
+                </div>
+                <div class="flex justify-end space-x-4 mt-6">
+                    <button type="button" id="cancel-edit" class="bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-md hover:bg-gray-400">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="bg-indigo-600 text-white font-bold py-2 px-4 rounded-md hover:bg-indigo-700">
+                        Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <script>
+        const API_BASE_URL = 'https://localhost:7111'; // ¡¡¡REVISA ESTE PUERTO!!!
+        const productTableBody = document.getElementById('product-table-body');
+        const addForm = document.getElementById('add-product-form');
+        const editModal = document.getElementById('edit-modal');
+        const editForm = document.getElementById('edit-product-form');
+        const cancelEditBtn = document.getElementById('cancel-edit');
+        const loader = document.getElementById('loader');
+        const errorMessage = document.getElementById('error-message');
+
+        // --- Funciones para interactuar con la API ---
+
+        const showLoader = () => loader.classList.remove('hidden');
+        const hideLoader = () => loader.classList.add('hidden');
+        const showError = (message) => {
+            errorMessage.textContent = message;
+            errorMessage.classList.remove('hidden');
+            productTableBody.innerHTML = '';
+        }
+        const hideError = () => errorMessage.classList.add('hidden');
+
+        // Obtener y mostrar todos los productos
+        async function getProducts() {
+            showLoader();
+            hideError();
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/products`);
+                if (!response.ok) {
+                    throw new Error(`Error HTTP: ${response.status}`);
+                }
+                const products = await response.json();
+                renderProducts(products);
+            } catch (error) {
+                console.error('Error al obtener productos:', error);
+                showError('No se pudieron cargar los productos. Asegúrate de que la API esté en ejecución y la URL sea correcta.');
+            } finally {
+                hideLoader();
+            }
+        }
+
+        // Renderizar los productos en la tabla
+        function renderProducts(products) {
+            productTableBody.innerHTML = '';
+            if (!products || products.length === 0) {
+                 productTableBody.innerHTML = '<tr><td colspan="4" class="text-center py-4">No hay productos en el inventario.</td></tr>';
+                 return;
+            }
+            products.forEach(product => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap">${product.id}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${product.name}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">$${product.price.toFixed(2)}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <button onclick="showEditModal(${product.id}, '${product.name}', ${product.price})" class="text-indigo-600 hover:text-indigo-900 mr-4">Editar</button>
+                        <button onclick="deleteProduct(${product.id})" class="text-red-600 hover:text-red-900">Eliminar</button>
+                    </td>
+                `;
+                productTableBody.appendChild(tr);
+            });
+        }
+
+        // Crear un nuevo producto
+        async function addProduct(event) {
+            event.preventDefault();
+            const name = event.target.name.value;
+            const price = parseFloat(event.target.price.value);
+
+            const newProduct = { name, price };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/products`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(newProduct)
+                });
+                if (!response.ok) throw new Error('Error al crear el producto');
+                addForm.reset();
+                getProducts();
+            } catch (error) {
+                console.error('Error:', error);
+                alert('No se pudo crear el producto.');
+            }
+        }
+
+        // Eliminar un producto
+        async function deleteProduct(id) {
+            // Se omite confirm() para cumplir con las directrices. En una app real, se usaría un modal de confirmación.
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/products/${id}`, { method: 'DELETE' });
+                if (!response.ok) throw new Error('Error al eliminar el producto');
+                getProducts();
+            } catch (error) {
+                console.error('Error:', error);
+                alert('No se pudo eliminar el producto.');
+            }
+        }
+        
+        // Mostrar el modal de edición con los datos del producto
+        function showEditModal(id, name, price) {
+            document.getElementById('edit-id').value = id;
+            document.getElementById('edit-name').value = name;
+            document.getElementById('edit-price').value = price;
+            editModal.classList.remove('hidden');
+        }
+
+        // Ocultar el modal de edición
+        function hideEditModal() {
+            editModal.classList.add('hidden');
+        }
+
+        // Actualizar un producto
+        async function updateProduct(event) {
+            event.preventDefault();
+            const id = document.getElementById('edit-id').value;
+            const name = document.getElementById('edit-name').value;
+            const price = parseFloat(document.getElementById('edit-price').value);
+            
+            const updatedProduct = { id: parseInt(id), name, price };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/products/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(updatedProduct)
+                });
+                if (!response.ok) throw new Error('Error al actualizar');
+                hideEditModal();
+                getProducts();
+            } catch(error) {
+                console.error('Error:', error);
+                alert('No se pudo actualizar el producto.');
+            }
+        }
+
+        // --- Event Listeners ---
+        document.addEventListener('DOMContentLoaded', getProducts);
+        addForm.addEventListener('submit', addProduct);
+        editForm.addEventListener('submit', updateProduct);
+        cancelEditBtn.addEventListener('click', hideEditModal);
+    </script>
+</body>
+</html>

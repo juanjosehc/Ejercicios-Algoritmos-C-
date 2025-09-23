@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Nuevo perfil",
+    "Projects": [
+      {
+        "Path": "MiPrimeraApi\\MiPrimeraApi.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "ClienteConsolaApi\\ClienteConsolaApi.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
