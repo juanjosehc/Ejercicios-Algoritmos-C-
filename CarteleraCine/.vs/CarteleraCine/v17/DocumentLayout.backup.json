@@ -1,66 +1,66 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\",
+  "WorkspaceRootPath": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\pc\\downloads\\net\\.net-trabajos\\carteleracine\\carteleracine\\views\\ranking\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\juan\\downloads\\.net-trabajos\\carteleracine\\carteleracine\\views\\ranking\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|solutionrelative:carteleracine\\views\\ranking\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\pc\\downloads\\net\\.net-trabajos\\carteleracine\\carteleracine\\viewmodels\\rankingviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\juan\\downloads\\.net-trabajos\\carteleracine\\carteleracine\\viewmodels\\rankingviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|solutionrelative:carteleracine\\viewmodels\\rankingviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\pc\\downloads\\net\\.net-trabajos\\carteleracine\\carteleracine\\controllers\\rankingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\juan\\downloads\\.net-trabajos\\carteleracine\\carteleracine\\controllers\\rankingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|solutionrelative:carteleracine\\controllers\\rankingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\pc\\downloads\\net\\.net-trabajos\\carteleracine\\carteleracine\\views\\cartelera\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\juan\\downloads\\.net-trabajos\\carteleracine\\carteleracine\\views\\cartelera\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|solutionrelative:carteleracine\\views\\cartelera\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\pc\\downloads\\net\\.net-trabajos\\carteleracine\\carteleracine\\models\\pelicula.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\juan\\downloads\\.net-trabajos\\carteleracine\\carteleracine\\models\\pelicula.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|solutionrelative:carteleracine\\models\\pelicula.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Data\\Migrations\\20250915083739_AddPosterUrlToPelicula.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CarteleraCine\\Data\\Migrations\\20250915083739_AddPosterUrlToPelicula.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\pc\\downloads\\net\\.net-trabajos\\carteleracine\\carteleracine\\views\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\juan\\downloads\\.net-trabajos\\carteleracine\\carteleracine\\views\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|solutionrelative:carteleracine\\views\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\pc\\downloads\\net\\.net-trabajos\\carteleracine\\carteleracine\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\juan\\downloads\\.net-trabajos\\carteleracine\\carteleracine\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|solutionrelative:carteleracine\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\pc\\downloads\\net\\.net-trabajos\\carteleracine\\carteleracine\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\juan\\downloads\\.net-trabajos\\carteleracine\\carteleracine\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|solutionrelative:carteleracine\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\pc\\downloads\\net\\.net-trabajos\\carteleracine\\carteleracine\\areas\\identity\\pages\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\juan\\downloads\\.net-trabajos\\carteleracine\\carteleracine\\areas\\identity\\pages\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|solutionrelative:carteleracine\\areas\\identity\\pages\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\pc\\downloads\\net\\.net-trabajos\\carteleracine\\carteleracine\\scaffoldingreadme.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\juan\\downloads\\.net-trabajos\\carteleracine\\carteleracine\\scaffoldingreadme.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
       "RelativeMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|solutionrelative:carteleracine\\scaffoldingreadme.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\pc\\downloads\\net\\.net-trabajos\\carteleracine\\carteleracine\\models\\calificacion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\juan\\downloads\\.net-trabajos\\carteleracine\\carteleracine\\models\\calificacion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|solutionrelative:carteleracine\\models\\calificacion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\pc\\downloads\\net\\.net-trabajos\\carteleracine\\carteleracine\\controllers\\carteleracontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\juan\\downloads\\.net-trabajos\\carteleracine\\carteleracine\\controllers\\carteleracontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|solutionrelative:carteleracine\\controllers\\carteleracontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\pc\\downloads\\net\\.net-trabajos\\carteleracine\\carteleracine\\carteleracine.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\juan\\downloads\\.net-trabajos\\carteleracine\\carteleracine\\carteleracine.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
       "RelativeMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|solutionrelative:carteleracine\\carteleracine.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\pc\\downloads\\net\\.net-trabajos\\carteleracine\\carteleracine\\views\\peliculas\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\juan\\downloads\\.net-trabajos\\carteleracine\\carteleracine\\views\\peliculas\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|solutionrelative:carteleracine\\views\\peliculas\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|c:\\users\\juan\\downloads\\.net-trabajos\\carteleracine\\carteleracine\\data\\migrations\\20250915083739_addposterurltopelicula.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{123FAFDC-9B5D-4B31-9CE5-262C2A89EF8B}|CarteleraCine\\CarteleraCine.csproj|solutionrelative:carteleracine\\data\\migrations\\20250915083739_addposterurltopelicula.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -76,61 +76,57 @@
               "$type": "Document",
               "DocumentIndex": 1,
               "Title": "RankingViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\ViewModels\\RankingViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\ViewModels\\RankingViewModel.cs",
               "RelativeDocumentMoniker": "CarteleraCine\\ViewModels\\RankingViewModel.cs",
-              "ToolTip": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\ViewModels\\RankingViewModel.cs*",
-              "RelativeToolTip": "CarteleraCine\\ViewModels\\RankingViewModel.cs*",
+              "ToolTip": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\ViewModels\\RankingViewModel.cs",
+              "RelativeToolTip": "CarteleraCine\\ViewModels\\RankingViewModel.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-15T09:15:42.117Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-15T09:15:42.117Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 5,
               "Title": "_LoginPartial.cshtml",
-              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Views\\Shared\\_LoginPartial.cshtml",
+              "DocumentMoniker": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Views\\Shared\\_LoginPartial.cshtml",
               "RelativeDocumentMoniker": "CarteleraCine\\Views\\Shared\\_LoginPartial.cshtml",
-              "ToolTip": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Views\\Shared\\_LoginPartial.cshtml",
+              "ToolTip": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Views\\Shared\\_LoginPartial.cshtml",
               "RelativeToolTip": "CarteleraCine\\Views\\Shared\\_LoginPartial.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-09-15T08:15:23.123Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-15T08:15:23.123Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "CarteleraCine\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
+              "ToolTip": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
+              "RelativeToolTip": "CarteleraCine\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAwwDgAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-15T08:05:47.206Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 9,
-              "Title": "Login.cshtml",
-              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
-              "RelativeDocumentMoniker": "CarteleraCine\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
-              "ToolTip": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
-              "RelativeToolTip": "CarteleraCine\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAwwDgAAAAEAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-09-15T08:05:47.206Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
               "Title": "ScaffoldingReadMe.txt",
-              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\ScaffoldingReadMe.txt",
+              "DocumentMoniker": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\ScaffoldingReadMe.txt",
               "RelativeDocumentMoniker": "CarteleraCine\\ScaffoldingReadMe.txt",
-              "ToolTip": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\ScaffoldingReadMe.txt",
+              "ToolTip": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\ScaffoldingReadMe.txt",
               "RelativeToolTip": "CarteleraCine\\ScaffoldingReadMe.txt",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
-              "WhenOpened": "2025-09-15T08:05:07.218Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-15T08:05:07.218Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 13,
               "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Views\\Peliculas\\Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Views\\Peliculas\\Index.cshtml",
               "RelativeDocumentMoniker": "CarteleraCine\\Views\\Peliculas\\Index.cshtml",
-              "ToolTip": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Views\\Peliculas\\Index.cshtml",
+              "ToolTip": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Views\\Peliculas\\Index.cshtml",
               "RelativeToolTip": "CarteleraCine\\Views\\Peliculas\\Index.cshtml",
               "ViewState": "AgIAACEAAAAAAAAAAAAAABcAAAAQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
@@ -140,48 +136,45 @@
               "$type": "Document",
               "DocumentIndex": 4,
               "Title": "Pelicula.cs",
-              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Models\\Pelicula.cs",
+              "DocumentMoniker": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Models\\Pelicula.cs",
               "RelativeDocumentMoniker": "CarteleraCine\\Models\\Pelicula.cs",
-              "ToolTip": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Models\\Pelicula.cs",
+              "ToolTip": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Models\\Pelicula.cs",
               "RelativeToolTip": "CarteleraCine\\Models\\Pelicula.cs",
               "ViewState": "AgIAAAcAAAAAAAAAAAA1wBoAAAAuAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-15T07:33:37.844Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-15T07:33:37.844Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "CarteleraCine\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "CarteleraCine\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-15T07:11:13.865Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 7,
-              "Title": "_Layout.cshtml",
-              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Views\\Shared\\_Layout.cshtml",
-              "RelativeDocumentMoniker": "CarteleraCine\\Views\\Shared\\_Layout.cshtml",
-              "ToolTip": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Views\\Shared\\_Layout.cshtml",
-              "RelativeToolTip": "CarteleraCine\\Views\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAADMAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-09-15T07:11:13.865Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
               "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Program.cs",
+              "DocumentMoniker": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Program.cs",
               "RelativeDocumentMoniker": "CarteleraCine\\Program.cs",
-              "ToolTip": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Program.cs",
+              "ToolTip": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Program.cs",
               "RelativeToolTip": "CarteleraCine\\Program.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAiwCsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-15T07:08:06.22Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-15T07:08:06.22Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Views\\Ranking\\Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Views\\Ranking\\Index.cshtml",
               "RelativeDocumentMoniker": "CarteleraCine\\Views\\Ranking\\Index.cshtml",
-              "ToolTip": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Views\\Ranking\\Index.cshtml",
+              "ToolTip": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Views\\Ranking\\Index.cshtml",
               "RelativeToolTip": "CarteleraCine\\Views\\Ranking\\Index.cshtml",
               "ViewState": "AgIAAGAAAAAAAAAAAAAcwHkAAAA4AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
@@ -192,79 +185,73 @@
               "$type": "Document",
               "DocumentIndex": 2,
               "Title": "RankingController.cs",
-              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Controllers\\RankingController.cs",
+              "DocumentMoniker": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Controllers\\RankingController.cs",
               "RelativeDocumentMoniker": "CarteleraCine\\Controllers\\RankingController.cs",
-              "ToolTip": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Controllers\\RankingController.cs*",
-              "RelativeToolTip": "CarteleraCine\\Controllers\\RankingController.cs*",
+              "ToolTip": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Controllers\\RankingController.cs",
+              "RelativeToolTip": "CarteleraCine\\Controllers\\RankingController.cs",
               "ViewState": "AgIAAAkAAAAAAAAAAAArwBwAAAArAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-15T07:06:22.819Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-15T07:06:22.819Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 14,
               "Title": "20250915083739_AddPosterUrlToPelicula.cs",
-              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Data\\Migrations\\20250915083739_AddPosterUrlToPelicula.cs",
+              "DocumentMoniker": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Data\\Migrations\\20250915083739_AddPosterUrlToPelicula.cs",
               "RelativeDocumentMoniker": "CarteleraCine\\Data\\Migrations\\20250915083739_AddPosterUrlToPelicula.cs",
-              "ToolTip": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Data\\Migrations\\20250915083739_AddPosterUrlToPelicula.cs",
+              "ToolTip": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Data\\Migrations\\20250915083739_AddPosterUrlToPelicula.cs",
               "RelativeToolTip": "CarteleraCine\\Data\\Migrations\\20250915083739_AddPosterUrlToPelicula.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-15T08:37:39.803Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-15T08:37:39.803Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
               "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Views\\Cartelera\\Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Views\\Cartelera\\Index.cshtml",
               "RelativeDocumentMoniker": "CarteleraCine\\Views\\Cartelera\\Index.cshtml",
-              "ToolTip": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Views\\Cartelera\\Index.cshtml",
+              "ToolTip": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Views\\Cartelera\\Index.cshtml",
               "RelativeToolTip": "CarteleraCine\\Views\\Cartelera\\Index.cshtml",
               "ViewState": "AgIAAGAAAAAAAAAAAAASwHAAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-09-15T07:04:42.871Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "CarteleraCine.csproj",
-              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\CarteleraCine.csproj",
-              "RelativeDocumentMoniker": "CarteleraCine\\CarteleraCine.csproj",
-              "ToolTip": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\CarteleraCine.csproj*",
-              "RelativeToolTip": "CarteleraCine\\CarteleraCine.csproj*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2025-09-15T07:02:17.501Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-15T07:04:42.871Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 12,
-              "Title": "CarteleraController.cs",
-              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Controllers\\CarteleraController.cs",
-              "RelativeDocumentMoniker": "CarteleraCine\\Controllers\\CarteleraController.cs",
-              "ToolTip": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Controllers\\CarteleraController.cs",
-              "RelativeToolTip": "CarteleraCine\\Controllers\\CarteleraController.cs",
-              "ViewState": "AgIAACEAAAAAAAAAAAAowBMAAAAqAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-15T07:00:33.795Z",
-              "EditorCaption": ""
+              "Title": "CarteleraCine.csproj",
+              "DocumentMoniker": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\CarteleraCine.csproj",
+              "RelativeDocumentMoniker": "CarteleraCine\\CarteleraCine.csproj",
+              "ToolTip": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\CarteleraCine.csproj",
+              "RelativeToolTip": "CarteleraCine\\CarteleraCine.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-09-15T07:02:17.501Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 11,
+              "Title": "CarteleraController.cs",
+              "DocumentMoniker": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Controllers\\CarteleraController.cs",
+              "RelativeDocumentMoniker": "CarteleraCine\\Controllers\\CarteleraController.cs",
+              "ToolTip": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Controllers\\CarteleraController.cs",
+              "RelativeToolTip": "CarteleraCine\\Controllers\\CarteleraController.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAowBMAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T07:00:33.795Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
               "Title": "Calificacion.cs",
-              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Models\\Calificacion.cs",
+              "DocumentMoniker": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Models\\Calificacion.cs",
               "RelativeDocumentMoniker": "CarteleraCine\\Models\\Calificacion.cs",
-              "ToolTip": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Models\\Calificacion.cs",
+              "ToolTip": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\Models\\Calificacion.cs",
               "RelativeToolTip": "CarteleraCine\\Models\\Calificacion.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-15T07:00:10.893Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-15T07:00:10.893Z"
             }
           ]
         }

@@ -1,0 +1,183 @@
+﻿@model Distribuidora.WebApp.ViewModels.EditPedidoViewModel
+
+@{
+    ViewData["Title"] = "Editar Pedido";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Edit">
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <h4>Datos del Pedido</h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="NombreCliente" class="control-label"></label>
+                        <input asp-for="NombreCliente" class="form-control" />
+                        <span asp-validation-for="NombreCliente" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="TelefonoCliente" class="control-label"></label>
+                        <input asp-for="TelefonoCliente" class="form-control" />
+                        <span asp-validation-for="TelefonoCliente" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="DireccionEntrega" class="control-label"></label>
+                        <input asp-for="DireccionEntrega" class="form-control" />
+                        <span asp-validation-for="DireccionEntrega" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="FechaEntrega" class="control-label"></label>
+                        <input asp-for="FechaEntrega" class="form-control" type="date" />
+                        <span asp-validation-for="FechaEntrega" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label asp-for="Estado" class="control-label"></label>
+                <select asp-for="Estado" class="form-control">
+                    <option value="Pendiente">Pendiente</option>
+                    <option value="En proceso">En proceso</option>
+                    <option value="Entregado">Entregado</option>
+                </select>
+                <span asp-validation-for="Estado" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Observaciones" class="control-label"></label>
+                <textarea asp-for="Observaciones" class="form-control"></textarea>
+                <span asp-validation-for="Observaciones" class="text-danger"></span>
+            </div>
+
+            <hr />
+            <h4>Productos del Pedido</h4>
+
+            <div class="row align-items-end mb-3">
+                <div class="col-md-6">
+                    <label>Producto</label>
+                    <select id="producto-selector" class="form-control" asp-items="Model.ProductosDisponibles"></select>
+                </div>
+                <div class="col-md-3">
+                    <label>Cantidad</label>
+                    <input id="producto-cantidad" type="number" class="form-control" value="1" min="1" />
+                </div>
+                <div class="col-md-3">
+                    <button type="button" id="btn-agregar-producto" class="btn btn-info w-100">Agregar</button>
+                </div>
+            </div>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-productos-pedido">
+                    <!-- Las filas se cargarán aquí al iniciar y se agregarán con JS -->
+                </tbody>
+            </table>
+
+            <div id="contenedor-productos">
+                <!-- Los inputs ocultos se agregarán aquí con JS -->
+            </div>
+
+            <div class="form-group mt-4">
+                <input type="submit" value="Guardar Cambios" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Volver a la lista</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        let indice = 0;
+        const selectorProducto = document.getElementById('producto-selector');
+
+        function agregarProducto(productoId, cantidad) {
+            const productoNombre = selectorProducto.options[selectorProducto.querySelector(`[value="${productoId}"]`).index].text;
+            const tablaBody = document.getElementById('tabla-productos-pedido');
+            const contenedorInputs = document.getElementById('contenedor-productos');
+
+            // Crear la fila visible
+            const nuevaFila = document.createElement('tr');
+            nuevaFila.innerHTML = `
+                <td>${productoNombre}</td>
+                <td>${cantidad}</td>
+                <td><button type="button" class="btn btn-danger btn-sm" onclick="eliminarFila(this)">Eliminar</button></td>
+            `;
+            tablaBody.appendChild(nuevaFila);
+
+            // Crear los inputs ocultos
+            const inputId = document.createElement('input');
+            inputId.type = 'hidden';
+            inputId.name = `Productos[${indice}].ProductoId`;
+            inputId.value = productoId;
+
+            const inputCant = document.createElement('input');
+            inputCant.type = 'hidden';
+            inputCant.name = `Productos[${indice}].Cantidad`;
+            inputCant.value = cantidad;
+
+            const divContenedor = document.createElement('div');
+            divContenedor.appendChild(inputId);
+            divContenedor.appendChild(inputCant);
+            nuevaFila.dataset.inputContenedor = `contenedor-input-${indice}`;
+            divContenedor.id = `contenedor-input-${indice}`;
+            contenedorInputs.appendChild(divContenedor);
+
+            indice++;
+        }
+
+        function eliminarFila(btn) {
+            const fila = btn.closest('tr');
+            const idContenedor = fila.dataset.inputContenedor;
+            const contenedorInput = document.getElementById(idContenedor);
+            if (fila) fila.remove();
+            if (contenedorInput) contenedorInput.remove();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Llenar la tabla con los productos existentes del pedido
+            const productosExistentes = @Html.Raw(Json.Serialize(Model.Productos));
+            productosExistentes.forEach(p => {
+                agregarProducto(p.productoId, p.cantidad);
+            });
+
+            const btnAgregar = document.getElementById('btn-agregar-producto');
+            const inputCantidad = document.getElementById('producto-cantidad');
+
+            btnAgregar.addEventListener('click', function() {
+                const productoId = selectorProducto.value;
+                const cantidad = inputCantidad.value;
+
+                if (!productoId || !cantidad || cantidad <= 0) {
+                    alert('Por favor, seleccione un producto y una cantidad válida.');
+                    return;
+                }
+                agregarProducto(productoId, cantidad);
+
+                // Limpiar
+                inputCantidad.value = 1;
+                selectorProducto.selectedIndex = 0;
+            });
+        });
+    </script>
+}

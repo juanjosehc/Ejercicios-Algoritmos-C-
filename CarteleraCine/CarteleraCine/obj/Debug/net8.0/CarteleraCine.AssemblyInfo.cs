@@ -11,11 +11,10 @@
 using System;
 using System.Reflection;
 
-[assembly: Microsoft.AspNetCore.Identity.UI.UIFrameworkAttribute("Bootstrap5")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("CarteleraCine")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+56bcfd7b809f62484115849c135623778db4645e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+815b0f4402a3491afae617d8898d8573b94a3c60")]
 [assembly: System.Reflection.AssemblyProductAttribute("CarteleraCine")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CarteleraCine")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

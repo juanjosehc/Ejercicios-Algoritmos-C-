@@ -1,0 +1,173 @@
+﻿@model Distribuidora.WebApp.ViewModels.CreatePedidoViewModel
+
+@{
+    ViewData["Title"] = "Crear Nuevo Pedido";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            @if (ViewData["Error"] != null)
+            {
+                <div class="alert alert-danger">@ViewData["Error"]</div>
+            }
+
+            <h4>Datos del Cliente y Entrega</h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="NombreCliente" class="control-label"></label>
+                        <input asp-for="NombreCliente" class="form-control" />
+                        <span asp-validation-for="NombreCliente" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="TelefonoCliente" class="control-label"></label>
+                        <input asp-for="TelefonoCliente" class="form-control" />
+                        <span asp-validation-for="TelefonoCliente" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="DireccionEntrega" class="control-label"></label>
+                        <input asp-for="DireccionEntrega" class="form-control" />
+                        <span asp-validation-for="DireccionEntrega" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="FechaEntrega" class="control-label"></label>
+                        <input asp-for="FechaEntrega" class="form-control" type="date" />
+                        <span asp-validation-for="FechaEntrega" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label asp-for="Observaciones" class="control-label"></label>
+                <textarea asp-for="Observaciones" class="form-control"></textarea>
+                <span asp-validation-for="Observaciones" class="text-danger"></span>
+            </div>
+
+            <hr />
+            <h4>Productos del Pedido</h4>
+
+            <!-- Sección para agregar productos -->
+            <div class="row align-items-end mb-3">
+                <div class="col-md-6">
+                    <label>Producto</label>
+                    <select id="producto-selector" class="form-control" asp-items="Model.ProductosDisponibles"></select>
+                </div>
+                <div class="col-md-3">
+                    <label>Cantidad</label>
+                    <input id="producto-cantidad" type="number" class="form-control" value="1" min="1" />
+                </div>
+                <div class="col-md-3">
+                    <button type="button" id="btn-agregar-producto" class="btn btn-info w-100">Agregar</button>
+                </div>
+            </div>
+
+            <!-- Tabla donde se mostrarán los productos agregados -->
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-productos-pedido">
+                    <!-- Las filas se agregarán aquí con JS -->
+                </tbody>
+            </table>
+
+            <div id="contenedor-productos">
+                <!-- Los inputs ocultos se agregarán aquí con JS -->
+            </div>
+
+            <div class="form-group mt-4">
+                <input type="submit" value="Crear Pedido" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Volver a la lista</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const btnAgregar = document.getElementById('btn-agregar-producto');
+            const selectorProducto = document.getElementById('producto-selector');
+            const inputCantidad = document.getElementById('producto-cantidad');
+            const tablaBody = document.getElementById('tabla-productos-pedido');
+            const contenedorInputs = document.getElementById('contenedor-productos');
+            let indice = 0;
+
+            btnAgregar.addEventListener('click', function() {
+                const productoId = selectorProducto.value;
+                const productoNombre = selectorProducto.options[selectorProducto.selectedIndex].text;
+                const cantidad = inputCantidad.value;
+
+                if (!productoId || !cantidad || cantidad <= 0) {
+                    alert('Por favor, seleccione un producto y una cantidad válida.');
+                    return;
+                }
+
+                // Crear la fila visible en la tabla
+                const nuevaFila = document.createElement('tr');
+                nuevaFila.innerHTML = `
+                    <td>${productoNombre}</td>
+                    <td>${cantidad}</td>
+                    <td><button type="button" class="btn btn-danger btn-sm" onclick="eliminarFila(this)">Eliminar</button></td>
+                `;
+                tablaBody.appendChild(nuevaFila);
+
+                // Crear los inputs ocultos que se enviarán con el formulario
+                const inputId = document.createElement('input');
+                inputId.type = 'hidden';
+                inputId.name = `Productos[${indice}].ProductoId`;
+                inputId.value = productoId;
+
+                const inputCant = document.createElement('input');
+                inputCant.type = 'hidden';
+                inputCant.name = `Productos[${indice}].Cantidad`;
+                inputCant.value = cantidad;
+
+                // Agregar un contenedor para la fila de inputs, para poder eliminar ambos juntos
+                const divContenedor = document.createElement('div');
+                divContenedor.appendChild(inputId);
+                divContenedor.appendChild(inputCant);
+                nuevaFila.dataset.inputContenedor = `contenedor-input-${indice}`;
+                divContenedor.id = `contenedor-input-${indice}`;
+                contenedorInputs.appendChild(divContenedor);
+
+                indice++;
+
+                // Limpiar campos
+                inputCantidad.value = 1;
+                selectorProducto.selectedIndex = 0;
+            });
+        });
+
+        function eliminarFila(btn) {
+            const fila = btn.closest('tr');
+            const idContenedor = fila.dataset.inputContenedor;
+            const contenedorInput = document.getElementById(idContenedor);
+
+            // Eliminar la fila de la tabla y los inputs ocultos correspondientes
+            if (fila) fila.remove();
+            if (contenedorInput) contenedorInput.remove();
+        }
+    </script>
+}

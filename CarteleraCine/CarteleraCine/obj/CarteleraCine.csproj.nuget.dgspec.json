@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\CarteleraCine.csproj": {}
+    "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\CarteleraCine.csproj": {}
   },
   "projects": {
-    "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\CarteleraCine.csproj": {
+    "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\CarteleraCine.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\CarteleraCine.csproj",
+        "projectUniqueName": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\CarteleraCine.csproj",
         "projectName": "CarteleraCine",
-        "projectPath": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\CarteleraCine.csproj",
-        "packagesPath": "C:\\Users\\PC\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\PC\\Downloads\\Net\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\obj\\",
+        "projectPath": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\CarteleraCine.csproj",
+        "packagesPath": "C:\\Users\\JUAN\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\CarteleraCine\\CarteleraCine\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\PC\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\JUAN\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -25,8 +25,7 @@
           "net8.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "https://api.nuget.org/v3/index.json": {}
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {}
         },
         "frameworks": {
           "net8.0": {
@@ -108,7 +107,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.304/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.301/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

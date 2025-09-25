@@ -1,0 +1,53 @@
+﻿@model Distribuidora.WebApp.ViewModels.EditRolViewModel
+
+@{
+    ViewData["Title"] = "Editar Rol y Permisos";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<h4>Rol</h4>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="RolId" />
+
+            <div class="form-group">
+                <label asp-for="Nombre" class="control-label"></label>
+                <input asp-for="Nombre" class="form-control" />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Descripcion" class="control-label"></label>
+                <input asp-for="Descripcion" class="form-control" />
+                <span asp-validation-for="Descripcion" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <h5>Permisos</h5>
+                <div class="card">
+                    <div class="card-body">
+                        @for (var i = 0; i < Model.Permisos.Count; i++)
+                        {
+                            <div class="form-check">
+                                <input type="hidden" asp-for="Permisos[i].PermisoId" />
+                                <input type="hidden" asp-for="Permisos[i].NombreModulo" />
+                                <input asp-for="Permisos[i].Asignado" class="form-check-input" />
+                                <label class="form-check-label" asp-for="Permisos[i].Asignado">
+                                    @Model.Permisos[i].NombreModulo
+                                </label>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Guardar Cambios" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Volver a la lista</a>
+            </div>
+        </form>
+    </div>
+</div>
