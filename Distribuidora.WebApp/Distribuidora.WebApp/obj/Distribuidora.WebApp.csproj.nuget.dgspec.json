@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\JUAN\\source\\repos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Distribuidora.WebApp.csproj": {}
+    "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Distribuidora.WebApp.csproj": {}
   },
   "projects": {
-    "C:\\Users\\JUAN\\source\\repos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Distribuidora.WebApp.csproj": {
+    "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Distribuidora.WebApp.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\JUAN\\source\\repos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Distribuidora.WebApp.csproj",
+        "projectUniqueName": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Distribuidora.WebApp.csproj",
         "projectName": "Distribuidora.WebApp",
-        "projectPath": "C:\\Users\\JUAN\\source\\repos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Distribuidora.WebApp.csproj",
+        "projectPath": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Distribuidora.WebApp.csproj",
         "packagesPath": "C:\\Users\\JUAN\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\JUAN\\source\\repos\\Distribuidora.WebApp\\Distribuidora.WebApp\\obj\\",
+        "outputPath": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

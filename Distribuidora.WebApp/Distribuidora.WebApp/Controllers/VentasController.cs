@@ -4,6 +4,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Distribuidora.WebApp.ViewModels;
+using System.Security.Claims;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -24,7 +26,10 @@ namespace Distribuidora.WebApp.Controllers
         // GET: Ventas
         public async Task<IActionResult> Index()
         {
-            var applicationDbContext = _context.Ventas.Include(v => v.Vendedor);
+            var applicationDbContext = _context.Ventas
+                .Include(v => v.Vendedor)
+                .Include(v => v.VentaProductos)
+                .ThenInclude(vp => vp.Producto);
             return View(await applicationDbContext.ToListAsync());
         }
 
@@ -38,6 +43,8 @@ namespace Distribuidora.WebApp.Controllers
 
             var venta = await _context.Ventas
                 .Include(v => v.Vendedor)
+                .Include(v => v.VentaProductos)
+                .ThenInclude(vp => vp.Producto)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (venta == null)
             {
@@ -48,28 +55,67 @@ namespace Distribuidora.WebApp.Controllers
         }
 
         // GET: Ventas/Create
-        public IActionResult Create()
+        public async Task<IActionResult> Create()
         {
-            ViewData["VendedorId"] = new SelectList(_context.Usuarios, "Id", "Id");
-            return View();
+            var viewModel = new CreateVentaViewModel
+            {
+                ProductosDisponibles = new SelectList(await _context.Productos.Where(p => p.Activo).ToListAsync(), "Id", "Nombre")
+            };
+            return View(viewModel);
         }
 
         // POST: Ventas/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Cliente,FechaVenta,MetodoPago,Estado,VendedorId")] Venta venta)
+        public async Task<IActionResult> Create(CreateVentaViewModel viewModel)
         {
-            if (ModelState.IsValid)
+            var userEmail = User.FindFirstValue(ClaimTypes.Name);
+            var vendedor = await _context.Usuarios.FirstOrDefaultAsync(u => u.Email == userEmail);
+
+            if (vendedor == null)
             {
+                ModelState.AddModelError("", "Vendedor no encontrado.");
+                viewModel.ProductosDisponibles = new SelectList(await _context.Productos.Where(p => p.Activo).ToListAsync(), "Id", "Nombre");
+                return View(viewModel);
+            }
+
+            var productosSeleccionados = viewModel.Productos.Where(p => p.Cantidad > 0).ToList();
+
+            if (ModelState.IsValid && productosSeleccionados.Any())
+            {
+                var venta = new Venta
+                {
+                    Cliente = viewModel.Cliente,
+                    FechaVenta = viewModel.FechaVenta,
+                    MetodoPago = viewModel.MetodoPago,
+                    Estado = viewModel.Estado,
+                    VendedorId = vendedor.Id
+                };
+
+                foreach (var productoVm in productosSeleccionados)
+                {
+                    var productoDb = await _context.Productos.FindAsync(productoVm.ProductoId);
+                    if (productoDb != null)
+                    {
+                        venta.VentaProductos.Add(new VentaProducto
+                        {
+                            ProductoId = productoVm.ProductoId,
+                            Cantidad = productoVm.Cantidad,
+                            PrecioUnitario = productoDb.PrecioVenta // Se captura el precio actual
+                        });
+                    }
+                }
+
                 _context.Add(venta);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["VendedorId"] = new SelectList(_context.Usuarios, "Id", "Id", venta.VendedorId);
-            return View(venta);
+
+            ViewData["Error"] = "Debe agregar al menos un producto a la venta.";
+            viewModel.ProductosDisponibles = new SelectList(await _context.Productos.Where(p => p.Activo).ToListAsync(), "Id", "Nombre");
+            return View(viewModel);
         }
+
 
         // GET: Ventas/Edit/5
         public async Task<IActionResult> Edit(int? id)

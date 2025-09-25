@@ -46,3 +46,25 @@
     <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
     <a asp-action="Index">Back to List</a>
 </div>
+<div class="mt-4">
+    <h4>Productos de la Venta</h4>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Precio Unitario</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.VentaProductos)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.Producto.Nombre)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Cantidad)</td>
+                    <td>@item.PrecioUnitario.ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

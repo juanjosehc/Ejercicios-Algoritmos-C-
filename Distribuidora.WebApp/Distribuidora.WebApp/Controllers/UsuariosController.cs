@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Distribuidora.WebApp.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -48,27 +49,39 @@ namespace Distribuidora.WebApp.Controllers
         }
 
         // GET: Usuarios/Create
-        public IActionResult Create()
+        public async Task<IActionResult> Create()
         {
-            ViewData["RolId"] = new SelectList(_context.Roles, "Id", "Id");
-            return View();
+            var viewModel = new CreateUsuarioViewModel
+            {
+                RolesDisponibles = new SelectList(await _context.Roles.Where(r => r.Activo).ToListAsync(), "Id", "Nombre")
+            };
+            return View(viewModel);
         }
 
         // POST: Usuarios/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Nombre,Email,PasswordHash,Activo,RolId")] Usuario usuario)
+        public async Task<IActionResult> Create(CreateUsuarioViewModel viewModel)
         {
             if (ModelState.IsValid)
             {
-                _context.Add(usuario);
+                var nuevoUsuario = new Usuario
+                {
+                    Nombre = viewModel.Nombre,
+                    Email = viewModel.Email,
+                    // ¡IMPORTANTE! Hashear la contraseña antes de guardarla.
+                    PasswordHash = viewModel.Password, // Reemplazar con: BCrypt.Net.BCrypt.HashPassword(viewModel.Password)
+                    Activo = viewModel.Activo,
+                    RolId = viewModel.RolId
+                };
+                _context.Add(nuevoUsuario);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["RolId"] = new SelectList(_context.Roles, "Id", "Id", usuario.RolId);
-            return View(usuario);
+
+            // Si hay un error, volver a poblar la lista de roles
+            viewModel.RolesDisponibles = new SelectList(await _context.Roles.Where(r => r.Activo).ToListAsync(), "Id", "Nombre", viewModel.RolId);
+            return View(viewModel);
         }
 
         // GET: Usuarios/Edit/5

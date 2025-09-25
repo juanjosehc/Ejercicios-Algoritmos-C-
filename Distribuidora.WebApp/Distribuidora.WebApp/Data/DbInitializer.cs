@@ -47,6 +47,26 @@ namespace Distribuidora.WebApp.Data
                 context.RolPermisos.Add(new RolPermiso { RolId = adminRol.Id, PermisoId = permiso.Id });
             }
             context.SaveChanges();
+
+            // 5. Crear un usuario Administrador por defecto si no existe ninguno
+            if (!context.Usuarios.Any())
+            {
+                var adminUser = new Usuario
+                {
+                    Nombre = "Admin Principal",
+                    Email = "admin@dominio.com",
+                    // ¡IMPORTANTE! Esta contraseña es solo para desarrollo.
+                    // En un sistema real, NUNCA guardes contraseñas en texto plano.
+                    PasswordHash = "admin123",
+                    Activo = true,
+                    RolId = adminRol.Id
+                };
+                context.Usuarios.Add(adminUser);
+                context.SaveChanges();
+            }
+
         }
+
+
     }
 }

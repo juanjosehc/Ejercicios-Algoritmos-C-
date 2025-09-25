@@ -22,6 +22,9 @@
                 @Html.DisplayNameFor(model => model.MetodoPago)
             </th>
             <th>
+                Productos
+            </th>
+            <th>
                 @Html.DisplayNameFor(model => model.Estado)
             </th>
             <th>
@@ -41,6 +44,9 @@
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.MetodoPago)
+            </td>
+            <td>
+                @string.Join(", ", item.VentaProductos.Select(p => p.Producto.Nombre))
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Estado)
