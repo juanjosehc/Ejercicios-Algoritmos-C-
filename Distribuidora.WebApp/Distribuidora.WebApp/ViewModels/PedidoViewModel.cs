@@ -18,6 +18,8 @@ namespace Distribuidora.WebApp.ViewModels
 
         // Para llenar el dropdown de productos en la vista
         public SelectList? ProductosDisponibles { get; set; }
+        public int VendedorId { get; set; }
+        public SelectList? VendedoresDisponibles { get; set; }
     }
 
     public class PedidoProductoViewModel
@@ -38,5 +40,7 @@ namespace Distribuidora.WebApp.ViewModels
 
         public List<PedidoProductoViewModel> Productos { get; set; } = new List<PedidoProductoViewModel>();
         public SelectList? ProductosDisponibles { get; set; }
+        public int VendedorId { get; set; }
+        public SelectList? VendedoresDisponibles { get; set; }
     }
 }

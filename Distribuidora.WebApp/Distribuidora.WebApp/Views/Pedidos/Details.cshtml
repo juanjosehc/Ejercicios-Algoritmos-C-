@@ -49,8 +49,8 @@
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.Vendedor)
         </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Vendedor.Id)
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Vendedor.Nombre)
         </dd>
     </dl>
 </div>
@@ -63,21 +63,29 @@
             <tr>
                 <th>Producto</th>
                 <th>Cantidad</th>
+                <th>Precio Unitario</th>
+                <th>Subtotal</th>
             </tr>
         </thead>
         <tbody>
             @foreach (var item in Model.PedidoProductos)
             {
                 <tr>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.Producto.Nombre)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.Cantidad)
-                    </td>
+                    <td>@Html.DisplayFor(modelItem => item.Producto.Nombre)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Cantidad)</td>
+                    <td>@item.PrecioUnitario.ToString("C")</td>
+                    <td>@((item.Cantidad * item.PrecioUnitario).ToString("C"))</td>
                 </tr>
             }
         </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3" class="text-end"><strong>Total Pedido:</strong></td>
+                <td>
+                    <strong>@Model.PedidoProductos.Sum(item => item.Cantidad * item.PrecioUnitario).ToString("C")</strong>
+                </td>
+            </tr>
+        </tfoot>
     </table>
 
 </div>

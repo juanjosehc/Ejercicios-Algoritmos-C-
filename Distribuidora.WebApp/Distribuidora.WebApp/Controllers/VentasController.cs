@@ -1,19 +1,17 @@
-﻿using Distribuidora.WebApp.Data;
-using Distribuidora.WebApp.Models;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
-using Distribuidora.WebApp.ViewModels;
-using System.Security.Claims;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+using Distribuidora.WebApp.Data;
+using Distribuidora.WebApp.Models;
+using Distribuidora.WebApp.ViewModels; // Importante: Añadir el using para los ViewModels
+using System.Security.Claims; // Importante: Para obtener el usuario actual
 
 namespace Distribuidora.WebApp.Controllers
 {
-    
     public class VentasController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -24,16 +22,18 @@ namespace Distribuidora.WebApp.Controllers
         }
 
         // GET: Ventas
+        // Muestra la lista de todas las ventas
         public async Task<IActionResult> Index()
         {
             var applicationDbContext = _context.Ventas
-                .Include(v => v.Vendedor)
-                .Include(v => v.VentaProductos)
-                .ThenInclude(vp => vp.Producto);
+                .Include(v => v.Vendedor) // Carga el nombre del Vendedor
+                .Include(v => v.VentaProductos) // Carga la tabla intermedia
+                .ThenInclude(vp => vp.Producto); // Carga la información del Producto
             return View(await applicationDbContext.ToListAsync());
         }
 
         // GET: Ventas/Details/5
+        // Muestra los detalles de una venta específica
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -55,30 +55,23 @@ namespace Distribuidora.WebApp.Controllers
         }
 
         // GET: Ventas/Create
+        // Prepara y muestra el formulario para crear una nueva venta
         public async Task<IActionResult> Create()
         {
             var viewModel = new CreateVentaViewModel
             {
-                ProductosDisponibles = new SelectList(await _context.Productos.Where(p => p.Activo).ToListAsync(), "Id", "Nombre")
+                ProductosDisponibles = new SelectList(await _context.Productos.Where(p => p.Activo).ToListAsync(), "Id", "Nombre"),
+                VendedoresDisponibles = new SelectList(await _context.Usuarios.Include(u => u.Rol).Where(u => u.Rol.Nombre == "Vendedor").ToListAsync(), "Id", "Nombre")
             };
             return View(viewModel);
         }
 
         // POST: Ventas/Create
+        // Procesa los datos enviados desde el formulario de creación
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(CreateVentaViewModel viewModel)
         {
-            var userEmail = User.FindFirstValue(ClaimTypes.Name);
-            var vendedor = await _context.Usuarios.FirstOrDefaultAsync(u => u.Email == userEmail);
-
-            if (vendedor == null)
-            {
-                ModelState.AddModelError("", "Vendedor no encontrado.");
-                viewModel.ProductosDisponibles = new SelectList(await _context.Productos.Where(p => p.Activo).ToListAsync(), "Id", "Nombre");
-                return View(viewModel);
-            }
-
             var productosSeleccionados = viewModel.Productos.Where(p => p.Cantidad > 0).ToList();
 
             if (ModelState.IsValid && productosSeleccionados.Any())
@@ -89,7 +82,7 @@ namespace Distribuidora.WebApp.Controllers
                     FechaVenta = viewModel.FechaVenta,
                     MetodoPago = viewModel.MetodoPago,
                     Estado = viewModel.Estado,
-                    VendedorId = vendedor.Id
+                    VendedorId = viewModel.VendedorId
                 };
 
                 foreach (var productoVm in productosSeleccionados)
@@ -101,7 +94,7 @@ namespace Distribuidora.WebApp.Controllers
                         {
                             ProductoId = productoVm.ProductoId,
                             Cantidad = productoVm.Cantidad,
-                            PrecioUnitario = productoDb.PrecioVenta // Se captura el precio actual
+                            PrecioUnitario = productoDb.PrecioVenta
                         });
                     }
                 }
@@ -113,64 +106,98 @@ namespace Distribuidora.WebApp.Controllers
 
             ViewData["Error"] = "Debe agregar al menos un producto a la venta.";
             viewModel.ProductosDisponibles = new SelectList(await _context.Productos.Where(p => p.Activo).ToListAsync(), "Id", "Nombre");
+            viewModel.VendedoresDisponibles = new SelectList(await _context.Usuarios.Include(u => u.Rol).Where(u => u.Rol.Nombre == "Vendedor").ToListAsync(), "Id", "Nombre", viewModel.VendedorId);
             return View(viewModel);
         }
 
-
         // GET: Ventas/Edit/5
+        // Prepara y muestra el formulario para editar una venta existente
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            if (id == null) return NotFound();
 
-            var venta = await _context.Ventas.FindAsync(id);
-            if (venta == null)
+            var venta = await _context.Ventas
+                .Include(v => v.VentaProductos)
+                .FirstOrDefaultAsync(v => v.Id == id);
+
+            if (venta == null) return NotFound();
+
+            var viewModel = new EditVentaViewModel
             {
-                return NotFound();
-            }
-            ViewData["VendedorId"] = new SelectList(_context.Usuarios, "Id", "Id", venta.VendedorId);
-            return View(venta);
+                Id = venta.Id,
+                Cliente = venta.Cliente,
+                FechaVenta = venta.FechaVenta,
+                MetodoPago = venta.MetodoPago,
+                Estado = venta.Estado,
+                VendedorId = venta.VendedorId,
+                Productos = venta.VentaProductos.Select(vp => new VentaProductoViewModel
+                {
+                    ProductoId = vp.ProductoId,
+                    Cantidad = vp.Cantidad
+                }).ToList(),
+                ProductosDisponibles = new SelectList(await _context.Productos.ToListAsync(), "Id", "Nombre"),
+                VendedoresDisponibles = new SelectList(await _context.Usuarios.Include(u => u.Rol).Where(u => u.Rol.Nombre == "Vendedor").ToListAsync(), "Id", "Nombre", venta.VendedorId)
+            };
+
+            return View(viewModel);
         }
 
         // POST: Ventas/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        // Procesa los datos enviados desde el formulario de edición
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Cliente,FechaVenta,MetodoPago,Estado,VendedorId")] Venta venta)
+        public async Task<IActionResult> Edit(int id, EditVentaViewModel viewModel)
         {
-            if (id != venta.Id)
-            {
-                return NotFound();
-            }
+            if (id != viewModel.Id) return NotFound();
 
-            if (ModelState.IsValid)
+            var productosSeleccionados = viewModel.Productos.Where(p => p.Cantidad > 0).ToList();
+
+            if (ModelState.IsValid && productosSeleccionados.Any())
             {
                 try
                 {
-                    _context.Update(venta);
+                    var ventaAActualizar = await _context.Ventas.Include(v => v.VentaProductos).FirstOrDefaultAsync(v => v.Id == id);
+                    if (ventaAActualizar == null) return NotFound();
+
+                    ventaAActualizar.Cliente = viewModel.Cliente;
+                    ventaAActualizar.FechaVenta = viewModel.FechaVenta;
+                    ventaAActualizar.MetodoPago = viewModel.MetodoPago;
+                    ventaAActualizar.Estado = viewModel.Estado;
+                    ventaAActualizar.VendedorId = viewModel.VendedorId;
+
+                    _context.VentaProductos.RemoveRange(ventaAActualizar.VentaProductos);
+
+                    foreach (var productoVm in productosSeleccionados)
+                    {
+                        var productoDb = await _context.Productos.FindAsync(productoVm.ProductoId);
+                        if (productoDb != null)
+                        {
+                            ventaAActualizar.VentaProductos.Add(new VentaProducto
+                            {
+                                ProductoId = productoVm.ProductoId,
+                                Cantidad = productoVm.Cantidad,
+                                PrecioUnitario = productoDb.PrecioVenta
+                            });
+                        }
+                    }
+                    _context.Update(ventaAActualizar);
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!VentaExists(venta.Id))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
+                    if (!VentaExists(viewModel.Id)) return NotFound();
+                    else throw;
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["VendedorId"] = new SelectList(_context.Usuarios, "Id", "Id", venta.VendedorId);
-            return View(venta);
+
+            viewModel.ProductosDisponibles = new SelectList(await _context.Productos.ToListAsync(), "Id", "Nombre");
+            viewModel.VendedoresDisponibles = new SelectList(await _context.Usuarios.Include(u => u.Rol).Where(u => u.Rol.Nombre == "Vendedor").ToListAsync(), "Id", "Nombre", viewModel.VendedorId);
+            return View(viewModel);
         }
 
         // GET: Ventas/Delete/5
+        // Muestra la página de confirmación para eliminar una venta
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -190,6 +217,7 @@ namespace Distribuidora.WebApp.Controllers
         }
 
         // POST: Ventas/Delete/5
+        // Elimina la venta de la base de datos
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -204,6 +232,7 @@ namespace Distribuidora.WebApp.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        // Método privado para verificar si una venta existe
         private bool VentaExists(int id)
         {
             return _context.Ventas.Any(e => e.Id == id);

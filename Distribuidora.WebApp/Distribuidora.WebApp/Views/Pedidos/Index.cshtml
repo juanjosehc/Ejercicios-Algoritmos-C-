@@ -36,7 +36,6 @@
             <th>
                 @Html.DisplayNameFor(model => model.Vendedor)
             </th>
-            <th></th>
         </tr>
     </thead>
     <tbody>
@@ -56,7 +55,7 @@
             </td>
             <td>
                 @string.Join(", ", item.PedidoProductos.Select(p => p.Producto.Nombre))
-            </td
+            </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Observaciones)
             </td>
@@ -64,7 +63,7 @@
                 @Html.DisplayFor(modelItem => item.Estado)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.Vendedor.Id)
+                @Html.DisplayFor(modelItem => item.Vendedor.Nombre)
             </td>
             <td>
                 <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |

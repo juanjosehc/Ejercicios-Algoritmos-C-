@@ -1,18 +1,16 @@
-﻿using Distribuidora.WebApp.Data;
-using Distribuidora.WebApp.Models;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
-using Distribuidora.WebApp.ViewModels;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+using Distribuidora.WebApp.Data;
+using Distribuidora.WebApp.Models;
+using Distribuidora.WebApp.ViewModels;
 
 namespace Distribuidora.WebApp.Controllers
 {
-    
     public class UsuariosController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -69,8 +67,7 @@ namespace Distribuidora.WebApp.Controllers
                 {
                     Nombre = viewModel.Nombre,
                     Email = viewModel.Email,
-                    // ¡IMPORTANTE! Hashear la contraseña antes de guardarla.
-                    PasswordHash = viewModel.Password, // Reemplazar con: BCrypt.Net.BCrypt.HashPassword(viewModel.Password)
+                    PasswordHash = viewModel.Password,
                     Activo = viewModel.Activo,
                     RolId = viewModel.RolId
                 };
@@ -79,7 +76,6 @@ namespace Distribuidora.WebApp.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            // Si hay un error, volver a poblar la lista de roles
             viewModel.RolesDisponibles = new SelectList(await _context.Roles.Where(r => r.Activo).ToListAsync(), "Id", "Nombre", viewModel.RolId);
             return View(viewModel);
         }
@@ -87,42 +83,54 @@ namespace Distribuidora.WebApp.Controllers
         // GET: Usuarios/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
+            if (id == null) return NotFound();
             var usuario = await _context.Usuarios.FindAsync(id);
-            if (usuario == null)
-            {
-                return NotFound();
-            }
-            ViewData["RolId"] = new SelectList(_context.Roles, "Id", "Id", usuario.RolId);
+            if (usuario == null) return NotFound();
+
+            ViewData["RolId"] = new SelectList(_context.Roles, "Id", "Nombre", usuario.RolId);
             return View(usuario);
         }
 
         // POST: Usuarios/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        // --- ESTA ES LA VERSIÓN FINAL Y CORREGIDA ---
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Nombre,Email,PasswordHash,Activo,RolId")] Usuario usuario)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Nombre,Email,Activo,RolId")] Usuario usuario)
         {
             if (id != usuario.Id)
             {
                 return NotFound();
             }
 
+            // --- INICIO DE LA CORRECCIÓN CLAVE ---
+            // Excluimos explícitamente las propiedades que no vienen del formulario 
+            // y que causarían que ModelState.IsValid falle.
+            ModelState.Remove("PasswordHash");
+            ModelState.Remove("Rol"); // Esta era la causa del problema
+            // --- FIN DE LA CORRECCIÓN CLAVE ---
+
             if (ModelState.IsValid)
             {
                 try
                 {
-                    _context.Update(usuario);
+                    var userToUpdate = await _context.Usuarios.FirstOrDefaultAsync(u => u.Id == id);
+                    if (userToUpdate == null)
+                    {
+                        return NotFound();
+                    }
+
+                    // Actualizamos solo los campos que vienen del formulario.
+                    // La contraseña (PasswordHash) se mantiene intacta.
+                    userToUpdate.Nombre = usuario.Nombre;
+                    userToUpdate.Email = usuario.Email;
+                    userToUpdate.Activo = usuario.Activo;
+                    userToUpdate.RolId = usuario.RolId;
+
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!UsuarioExists(usuario.Id))
+                    if (!_context.Usuarios.Any(e => e.Id == usuario.Id))
                     {
                         return NotFound();
                     }
@@ -133,7 +141,10 @@ namespace Distribuidora.WebApp.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["RolId"] = new SelectList(_context.Roles, "Id", "Id", usuario.RolId);
+
+            // Si llegamos aquí, es que la validación falló por otra razón.
+            // Recargamos el ViewBag para el dropdown y devolvemos la vista con los errores.
+            ViewData["RolId"] = new SelectList(_context.Roles, "Id", "Nombre", usuario.RolId);
             return View(usuario);
         }
 

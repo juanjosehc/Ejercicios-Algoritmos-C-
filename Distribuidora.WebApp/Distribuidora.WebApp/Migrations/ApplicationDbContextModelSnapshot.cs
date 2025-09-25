@@ -73,6 +73,9 @@ namespace Distribuidora.WebApp.Migrations
                     b.Property<int>("Cantidad")
                         .HasColumnType("int");
 
+                    b.Property<decimal>("PrecioUnitario")
+                        .HasColumnType("decimal(18, 2)");
+
                     b.HasKey("PedidoId", "ProductoId");
 
                     b.HasIndex("ProductoId");

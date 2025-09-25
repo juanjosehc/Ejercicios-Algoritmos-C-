@@ -55,6 +55,12 @@
                 <textarea asp-for="Observaciones" class="form-control"></textarea>
                 <span asp-validation-for="Observaciones" class="text-danger"></span>
             </div>
+            <div class="form-group">
+                <label asp-for="VendedorId" class="control-label">Vendedor</label>
+                <select asp-for="VendedorId" class="form-control" asp-items="Model.VendedoresDisponibles">
+                    <option value="">-- Seleccione Vendedor --</option>
+                </select>
+            </div>
 
             <hr />
             <h4>Productos del Pedido</h4>

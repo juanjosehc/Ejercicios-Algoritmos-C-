@@ -46,6 +46,17 @@
                 </div>
             </div>
 
+            <!-- CÓDIGO AÑADIDO PARA EL VENDEDOR -->
+            <div class="row">
+                <div class="col-md-6 form-group">
+                    <label asp-for="VendedorId" class="control-label">Vendedor</label>
+                    <select asp-for="VendedorId" class="form-control" asp-items="Model.VendedoresDisponibles">
+                        <option value="">-- Seleccione Vendedor --</option>
+                    </select>
+                </div>
+            </div>
+            <!-- FIN DEL CÓDIGO AÑADIDO -->
+
             <hr />
             <h4>Productos de la Venta</h4>
 

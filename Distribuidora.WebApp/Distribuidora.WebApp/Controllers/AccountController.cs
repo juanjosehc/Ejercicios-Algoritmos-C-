@@ -32,8 +32,11 @@ public class AccountController : Controller
         // Busca al usuario por su email. Incluye su Rol para tener esa información.
         var usuario = await _context.Usuarios
             .Include(u => u.Rol)
-            .ThenInclude(r => r.RolPermisos) // Incluir permisos del rol
+            .ThenInclude(r => r.RolPermisos)
+            .ThenInclude(rp => rp.Permiso) // <-- AÑADE ESTA LÍNEA
             .FirstOrDefaultAsync(u => u.Email == email);
+
+
 
         if (usuario == null)
         {
@@ -58,6 +61,11 @@ public class AccountController : Controller
             new Claim(ClaimTypes.Role, usuario.Rol.Nombre),
             // Aquí podrías agregar los permisos específicos del rol como claims
         };
+
+        foreach (var rolPermiso in usuario.Rol.RolPermisos)
+        {
+            claims.Add(new Claim("Permission", rolPermiso.Permiso.NombreModulo));
+        }
 
         var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
         var authProperties = new AuthenticationProperties

@@ -34,8 +34,11 @@ namespace Distribuidora.WebApp.Data
                 .Property(vp => vp.PrecioUnitario)
                 .HasColumnType("decimal(18, 2)");
 
+            // --- INICIO DE LA CORRECCIÓN ---
+            modelBuilder.Entity<PedidoProducto>()
+                .Property(pp => pp.PrecioUnitario)
+                .HasColumnType("decimal(18, 2)");
+            // --- FIN DE LA CORRECCIÓN ---
         }
-
-
     }
 }
