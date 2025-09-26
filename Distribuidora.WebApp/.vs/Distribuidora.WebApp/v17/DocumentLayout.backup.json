@@ -3,6 +3,30 @@
   "WorkspaceRootPath": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|c:\\users\\pc\\downloads\\.net-trabajos\\distribuidora.webapp\\distribuidora.webapp\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|solutionrelative:distribuidora.webapp\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|c:\\users\\pc\\downloads\\.net-trabajos\\distribuidora.webapp\\distribuidora.webapp\\views\\ventas\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|solutionrelative:distribuidora.webapp\\views\\ventas\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|c:\\users\\pc\\downloads\\.net-trabajos\\distribuidora.webapp\\distribuidora.webapp\\views\\usuarios\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|solutionrelative:distribuidora.webapp\\views\\usuarios\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|c:\\users\\pc\\downloads\\.net-trabajos\\distribuidora.webapp\\distribuidora.webapp\\views\\roles\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|solutionrelative:distribuidora.webapp\\views\\roles\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|c:\\users\\pc\\downloads\\.net-trabajos\\distribuidora.webapp\\distribuidora.webapp\\views\\productos\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|solutionrelative:distribuidora.webapp\\views\\productos\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|c:\\users\\pc\\downloads\\.net-trabajos\\distribuidora.webapp\\distribuidora.webapp\\views\\pedidos\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|solutionrelative:distribuidora.webapp\\views\\pedidos\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|c:\\users\\pc\\downloads\\.net-trabajos\\distribuidora.webapp\\distribuidora.webapp\\views\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|solutionrelative:distribuidora.webapp\\views\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
@@ -67,10 +91,6 @@
       "RelativeMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|solutionrelative:distribuidora.webapp\\views\\ventas\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|c:\\users\\pc\\downloads\\.net-trabajos\\distribuidora.webapp\\distribuidora.webapp\\views\\ventas\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|solutionrelative:distribuidora.webapp\\views\\ventas\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|c:\\users\\pc\\downloads\\.net-trabajos\\distribuidora.webapp\\distribuidora.webapp\\controllers\\ventascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|solutionrelative:distribuidora.webapp\\controllers\\ventascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -85,14 +105,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|c:\\users\\pc\\downloads\\.net-trabajos\\distribuidora.webapp\\distribuidora.webapp\\views\\pedidos\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|solutionrelative:distribuidora.webapp\\views\\pedidos\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|c:\\users\\pc\\downloads\\.net-trabajos\\distribuidora.webapp\\distribuidora.webapp\\views\\pedidos\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|solutionrelative:distribuidora.webapp\\views\\pedidos\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|c:\\users\\pc\\downloads\\.net-trabajos\\distribuidora.webapp\\distribuidora.webapp\\views\\usuarios\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|solutionrelative:distribuidora.webapp\\views\\usuarios\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|c:\\users\\pc\\downloads\\.net-trabajos\\distribuidora.webapp\\distribuidora.webapp\\controllers\\pedidoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -147,10 +159,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|c:\\users\\pc\\downloads\\.net-trabajos\\distribuidora.webapp\\distribuidora.webapp\\views\\productos\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|solutionrelative:distribuidora.webapp\\views\\productos\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|c:\\users\\pc\\downloads\\.net-trabajos\\distribuidora.webapp\\distribuidora.webapp\\views\\productos\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|solutionrelative:distribuidora.webapp\\views\\productos\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{64806D42-09D7-427F-BE34-4478D2159BD6}|Distribuidora.WebApp\\Distribuidora.WebApp.csproj|c:\\users\\pc\\downloads\\.net-trabajos\\distribuidora.webapp\\distribuidora.webapp\\controllers\\rolescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -223,110 +231,24 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 0,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "dashboard-styles.css",
-              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\wwwroot\\css\\dashboard-styles.css",
-              "RelativeDocumentMoniker": "Distribuidora.WebApp\\wwwroot\\css\\dashboard-styles.css",
-              "ToolTip": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\wwwroot\\css\\dashboard-styles.css",
-              "RelativeToolTip": "Distribuidora.WebApp\\wwwroot\\css\\dashboard-styles.css",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2025-09-26T07:50:04.231Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "site.css",
-              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\wwwroot\\css\\site.css",
-              "RelativeDocumentMoniker": "Distribuidora.WebApp\\wwwroot\\css\\site.css",
-              "ToolTip": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\wwwroot\\css\\site.css",
-              "RelativeToolTip": "Distribuidora.WebApp\\wwwroot\\css\\site.css",
-              "ViewState": "AgIAAHAAAAAAAAAAAAAAwJgAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2025-09-26T07:35:34.168Z",
-              "EditorCaption": ""
-            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Dashboard\\Index.cshtml",
-              "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Dashboard\\Index.cshtml",
-              "ToolTip": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Dashboard\\Index.cshtml*",
-              "RelativeToolTip": "Distribuidora.WebApp\\Views\\Dashboard\\Index.cshtml*",
-              "ViewState": "AgIAAEwAAAAAAAAAAAAwwGEAAAA3AAAAAAAAAA==",
+              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Home\\Index.cshtml*",
+              "RelativeToolTip": "Distribuidora.WebApp\\Views\\Home\\Index.cshtml*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAHAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-09-26T07:08:16.993Z",
+              "WhenOpened": "2025-09-26T08:11:58.511Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "VentasController.cs",
-              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Controllers\\VentasController.cs",
-              "RelativeDocumentMoniker": "Distribuidora.WebApp\\Controllers\\VentasController.cs",
-              "ToolTip": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Controllers\\VentasController.cs",
-              "RelativeToolTip": "Distribuidora.WebApp\\Controllers\\VentasController.cs",
-              "ViewState": "AgIAAKoAAAAAAAAAAAAAAMIAAACPAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-25T03:14:46.665Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Ventas\\Index.cshtml",
-              "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Ventas\\Index.cshtml",
-              "ToolTip": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Ventas\\Index.cshtml",
-              "RelativeToolTip": "Distribuidora.WebApp\\Views\\Ventas\\Index.cshtml",
-              "ViewState": "AgIAAB4AAAAAAAAAAAAAADcAAAARAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-09-25T07:09:16.675Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "Details.cshtml",
-              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Ventas\\Details.cshtml",
-              "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Ventas\\Details.cshtml",
-              "ToolTip": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Ventas\\Details.cshtml",
-              "RelativeToolTip": "Distribuidora.WebApp\\Views\\Ventas\\Details.cshtml",
-              "ViewState": "AgIAABUAAAAAAAAAAAAAADAAAAASAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-09-25T07:11:24.836Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "ApplicationDbContext.cs",
-              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Data\\ApplicationDbContext.cs",
-              "RelativeDocumentMoniker": "Distribuidora.WebApp\\Data\\ApplicationDbContext.cs",
-              "ToolTip": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Data\\ApplicationDbContext.cs",
-              "RelativeToolTip": "Distribuidora.WebApp\\Data\\ApplicationDbContext.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAAA9wCwAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-25T02:59:18.781Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "DbInitializer.cs",
-              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Data\\DbInitializer.cs",
-              "RelativeDocumentMoniker": "Distribuidora.WebApp\\Data\\DbInitializer.cs",
-              "ToolTip": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Data\\DbInitializer.cs",
-              "RelativeToolTip": "Distribuidora.WebApp\\Data\\DbInitializer.cs",
-              "ViewState": "AgIAACgAAAAAAAAAAAAQwEAAAAAmAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-25T04:16:55.217Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 14,
               "Title": "PedidoViewModel.cs",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\ViewModels\\PedidoViewModel.cs",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\ViewModels\\PedidoViewModel.cs",
@@ -338,7 +260,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 8,
               "Title": "_Layout.cshtml",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Shared\\_Layout.cshtml",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Shared\\_Layout.cshtml",
@@ -346,12 +268,11 @@
               "RelativeToolTip": "Distribuidora.WebApp\\Views\\Shared\\_Layout.cshtml",
               "ViewState": "AgIAAD8AAAAAAAAAAAAwwGUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-09-25T04:03:35.015Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-25T04:03:35.015Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 10,
               "Title": "Login.cshtml",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Account\\Login.cshtml",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Account\\Login.cshtml",
@@ -359,12 +280,36 @@
               "RelativeToolTip": "Distribuidora.WebApp\\Views\\Account\\Login.cshtml",
               "ViewState": "AgIAABQAAAAAAAAAAAAcwCkAAAAHAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-09-25T03:21:33.95Z",
+              "WhenOpened": "2025-09-25T03:21:33.95Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Pedidos\\Index.cshtml",
+              "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Pedidos\\Index.cshtml",
+              "ToolTip": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Pedidos\\Index.cshtml",
+              "RelativeToolTip": "Distribuidora.WebApp\\Views\\Pedidos\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-25T05:59:16.347Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 7,
+              "Title": "dashboard-styles.css",
+              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\wwwroot\\css\\dashboard-styles.css",
+              "RelativeDocumentMoniker": "Distribuidora.WebApp\\wwwroot\\css\\dashboard-styles.css",
+              "ToolTip": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\wwwroot\\css\\dashboard-styles.css",
+              "RelativeToolTip": "Distribuidora.WebApp\\wwwroot\\css\\dashboard-styles.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-09-26T07:50:04.231Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
               "Title": "Register.cshtml",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Account\\Register.cshtml",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Account\\Register.cshtml",
@@ -372,12 +317,11 @@
               "RelativeToolTip": "Distribuidora.WebApp\\Views\\Account\\Register.cshtml",
               "ViewState": "AgIAAAcAAAAAAAAAAAAwwCIAAABzAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-09-25T04:10:46.901Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-25T04:10:46.901Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 23,
               "Title": "Edit.cshtml",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Pedidos\\Edit.cshtml",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Pedidos\\Edit.cshtml",
@@ -389,7 +333,132 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 4,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Productos\\Index.cshtml",
+              "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Productos\\Index.cshtml",
+              "ToolTip": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Productos\\Index.cshtml",
+              "RelativeToolTip": "Distribuidora.WebApp\\Views\\Productos\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-25T03:10:00.596Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Dashboard\\Index.cshtml",
+              "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Dashboard\\Index.cshtml",
+              "ToolTip": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Dashboard\\Index.cshtml",
+              "RelativeToolTip": "Distribuidora.WebApp\\Views\\Dashboard\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAF4AAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-26T07:08:16.993Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Usuarios\\Index.cshtml",
+              "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Usuarios\\Index.cshtml",
+              "ToolTip": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Usuarios\\Index.cshtml",
+              "RelativeToolTip": "Distribuidora.WebApp\\Views\\Usuarios\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-25T10:05:18.329Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Ventas\\Index.cshtml",
+              "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Ventas\\Index.cshtml",
+              "ToolTip": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Ventas\\Index.cshtml",
+              "RelativeToolTip": "Distribuidora.WebApp\\Views\\Ventas\\Index.cshtml",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAAAMAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-25T07:09:16.675Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "DbInitializer.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Data\\DbInitializer.cs",
+              "RelativeDocumentMoniker": "Distribuidora.WebApp\\Data\\DbInitializer.cs",
+              "ToolTip": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Data\\DbInitializer.cs",
+              "RelativeToolTip": "Distribuidora.WebApp\\Data\\DbInitializer.cs",
+              "ViewState": "AgIAACgAAAAAAAAAAAAQwEAAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-25T04:16:55.217Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "Distribuidora.WebApp\\Data\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "Distribuidora.WebApp\\Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAA9wCwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-25T02:59:18.781Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Roles\\Index.cshtml",
+              "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Roles\\Index.cshtml",
+              "ToolTip": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Roles\\Index.cshtml",
+              "RelativeToolTip": "Distribuidora.WebApp\\Views\\Roles\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-26T08:07:23.43Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Ventas\\Details.cshtml",
+              "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Ventas\\Details.cshtml",
+              "ToolTip": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Ventas\\Details.cshtml",
+              "RelativeToolTip": "Distribuidora.WebApp\\Views\\Ventas\\Details.cshtml",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAADAAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-25T07:11:24.836Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "VentasController.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Controllers\\VentasController.cs",
+              "RelativeDocumentMoniker": "Distribuidora.WebApp\\Controllers\\VentasController.cs",
+              "ToolTip": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Controllers\\VentasController.cs",
+              "RelativeToolTip": "Distribuidora.WebApp\\Controllers\\VentasController.cs",
+              "ViewState": "AgIAAKoAAAAAAAAAAAAAAMIAAACPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-25T03:14:46.665Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "site.css",
+              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "Distribuidora.WebApp\\wwwroot\\css\\site.css",
+              "ToolTip": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "Distribuidora.WebApp\\wwwroot\\css\\site.css",
+              "ViewState": "AgIAAHAAAAAAAAAAAAAAwJgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-09-26T07:35:34.168Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
               "Title": "DashboardViewModel.cs",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\ViewModels\\DashboardViewModel.cs",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\ViewModels\\DashboardViewModel.cs",
@@ -401,7 +470,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 12,
               "Title": "DashboardController.cs",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Controllers\\DashboardController.cs",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Controllers\\DashboardController.cs",
@@ -413,7 +482,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 27,
               "Title": "Edit.cshtml",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Ventas\\Edit.cshtml",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Ventas\\Edit.cshtml",
@@ -425,7 +494,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 28,
               "Title": "Create.cshtml",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Ventas\\Create.cshtml",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Ventas\\Create.cshtml",
@@ -437,7 +506,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 16,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Program.cs",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Program.cs",
@@ -449,7 +518,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 15,
               "Title": "appsettings.json",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\appsettings.json",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\appsettings.json",
@@ -461,7 +530,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 24,
               "Title": "Create.cshtml",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Pedidos\\Create.cshtml",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Pedidos\\Create.cshtml",
@@ -473,7 +542,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 20,
               "Title": "Edit.cshtml",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Usuarios\\Edit.cshtml",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Usuarios\\Edit.cshtml",
@@ -485,31 +554,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Usuarios\\Index.cshtml",
-              "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Usuarios\\Index.cshtml",
-              "ToolTip": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Usuarios\\Index.cshtml",
-              "RelativeToolTip": "Distribuidora.WebApp\\Views\\Usuarios\\Index.cshtml",
-              "ViewState": "AgIAABUAAAAAAAAAAAAAADAAAAAQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-09-25T10:05:18.329Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Pedidos\\Index.cshtml",
-              "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Pedidos\\Index.cshtml",
-              "ToolTip": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Pedidos\\Index.cshtml",
-              "RelativeToolTip": "Distribuidora.WebApp\\Views\\Pedidos\\Index.cshtml",
-              "ViewState": "AgIAACUAAAAAAAAAAAAuwD4AAAAiAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-09-25T05:59:16.347Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 19,
               "Title": "UsuariosController.cs",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Controllers\\UsuariosController.cs",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Controllers\\UsuariosController.cs",
@@ -521,7 +566,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 25,
               "Title": "Details.cshtml",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Pedidos\\Details.cshtml",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Pedidos\\Details.cshtml",
@@ -533,7 +578,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 26,
               "Title": "PedidosController.cs",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Controllers\\PedidosController.cs",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Controllers\\PedidosController.cs",
@@ -545,7 +590,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 29,
               "Title": "VentaViewModel.cs",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\ViewModels\\VentaViewModel.cs",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\ViewModels\\VentaViewModel.cs",
@@ -557,7 +602,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 31,
               "Title": "20250925084914_AddPrecioUnitarioToPedidos.cs",
               "DocumentMoniker": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Migrations\\20250925084914_AddPrecioUnitarioToPedidos.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\..\\JUAN\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Migrations\\20250925084914_AddPrecioUnitarioToPedidos.cs",
@@ -569,7 +614,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 53,
+              "DocumentIndex": 55,
               "Title": "20250925092843_AddPrecioUnitarioToPedidos.cs",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Migrations\\20250925092843_AddPrecioUnitarioToPedidos.cs",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Migrations\\20250925092843_AddPrecioUnitarioToPedidos.cs",
@@ -581,7 +626,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 30,
               "Title": "Delete.cshtml",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Pedidos\\Delete.cshtml",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Pedidos\\Delete.cshtml",
@@ -593,7 +638,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 33,
               "Title": "20250925084300_AddPrecioUnitarioToPedidos.cs",
               "DocumentMoniker": "C:\\Users\\JUAN\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Migrations\\20250925084300_AddPrecioUnitarioToPedidos.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\..\\JUAN\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Migrations\\20250925084300_AddPrecioUnitarioToPedidos.cs",
@@ -605,7 +650,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 34,
               "Title": "AccountController.cs",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Controllers\\AccountController.cs",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Controllers\\AccountController.cs",
@@ -617,7 +662,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 38,
+              "DocumentIndex": 40,
               "Title": "RolesController.cs",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Controllers\\RolesController.cs",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Controllers\\RolesController.cs",
@@ -629,7 +674,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 36,
+              "DocumentIndex": 39,
               "Title": "Edit.cshtml",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Productos\\Edit.cshtml",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Productos\\Edit.cshtml",
@@ -641,7 +686,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 33,
+              "DocumentIndex": 36,
               "Title": "UsuarioViewModel.cs",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\ViewModels\\UsuarioViewModel.cs",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\ViewModels\\UsuarioViewModel.cs",
@@ -653,7 +698,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 32,
               "Title": "PedidoProducto.cs",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Models\\PedidoProducto.cs",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Models\\PedidoProducto.cs",
@@ -665,7 +710,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 35,
               "Title": "Create.cshtml",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Usuarios\\Create.cshtml",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Usuarios\\Create.cshtml",
@@ -677,19 +722,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 37,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Productos\\Index.cshtml",
-              "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Productos\\Index.cshtml",
-              "ToolTip": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Productos\\Index.cshtml",
-              "RelativeToolTip": "Distribuidora.WebApp\\Views\\Productos\\Index.cshtml",
-              "ViewState": "AgIAAA0AAAAAAAAAAAAAACoAAAAQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-09-25T03:10:00.596Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 35,
+              "DocumentIndex": 38,
               "Title": "ProductosController.cs",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Controllers\\ProductosController.cs",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Controllers\\ProductosController.cs",
@@ -701,7 +734,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 34,
+              "DocumentIndex": 37,
               "Title": "Create.cshtml",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Productos\\Create.cshtml",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Productos\\Create.cshtml",
@@ -713,7 +746,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 39,
+              "DocumentIndex": 41,
               "Title": "HomeController.cs",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Controllers\\HomeController.cs",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Controllers\\HomeController.cs",
@@ -725,7 +758,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 41,
+              "DocumentIndex": 43,
               "Title": "RolPermisoViewModel.cs",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\ViewModels\\RolPermisoViewModel.cs",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\ViewModels\\RolPermisoViewModel.cs",
@@ -737,7 +770,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 40,
+              "DocumentIndex": 42,
               "Title": "Edit.cshtml",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Views\\Roles\\Edit.cshtml",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Views\\Roles\\Edit.cshtml",
@@ -749,7 +782,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 42,
+              "DocumentIndex": 44,
               "Title": "Distribuidora.WebApp.csproj",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Distribuidora.WebApp.csproj",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Distribuidora.WebApp.csproj",
@@ -761,7 +794,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 52,
+              "DocumentIndex": 54,
               "Title": "20250925030625_InitialCreate.cs",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Migrations\\20250925030625_InitialCreate.cs",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Migrations\\20250925030625_InitialCreate.cs",
@@ -773,7 +806,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 43,
+              "DocumentIndex": 45,
               "Title": "20250925030224_InitialCreate.cs",
               "DocumentMoniker": "C:\\Users\\JUAN\\source\\repos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Migrations\\20250925030224_InitialCreate.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\..\\JUAN\\source\\repos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Migrations\\20250925030224_InitialCreate.cs",
@@ -785,7 +818,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 44,
+              "DocumentIndex": 46,
               "Title": "VentaProducto.cs",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Models\\VentaProducto.cs",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Models\\VentaProducto.cs",
@@ -797,7 +830,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 45,
+              "DocumentIndex": 47,
               "Title": "Venta.cs",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Models\\Venta.cs",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Models\\Venta.cs",
@@ -809,7 +842,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 46,
+              "DocumentIndex": 48,
               "Title": "Pedido.cs",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Models\\Pedido.cs",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Models\\Pedido.cs",
@@ -821,7 +854,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 47,
+              "DocumentIndex": 49,
               "Title": "Producto.cs",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Models\\Producto.cs",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Models\\Producto.cs",
@@ -833,7 +866,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 48,
+              "DocumentIndex": 50,
               "Title": "RolPermiso.cs",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Models\\RolPermiso.cs",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Models\\RolPermiso.cs",
@@ -845,7 +878,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 49,
+              "DocumentIndex": 51,
               "Title": "Permiso.cs",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Models\\Permiso.cs",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Models\\Permiso.cs",
@@ -857,7 +890,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 50,
+              "DocumentIndex": 52,
               "Title": "Rol.cs",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Models\\Rol.cs",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Models\\Rol.cs",
@@ -869,7 +902,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 51,
+              "DocumentIndex": 53,
               "Title": "Usuario.cs",
               "DocumentMoniker": "C:\\Users\\PC\\Downloads\\.NET-Trabajos\\Distribuidora.WebApp\\Distribuidora.WebApp\\Models\\Usuario.cs",
               "RelativeDocumentMoniker": "Distribuidora.WebApp\\Models\\Usuario.cs",

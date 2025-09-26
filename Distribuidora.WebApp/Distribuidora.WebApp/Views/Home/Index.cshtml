@@ -1,8 +1,65 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Inicio";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<!-- Se importa la fuente con una etiqueta <link> para evitar conflictos con Razor -->
+<link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+<link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+<link href="[https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap](https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap)" rel="stylesheet">
+
+<style>
+    .hero-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 70vh; /* Ocupa el 70% de la altura de la pantalla */
+        text-align: center;
+        overflow: hidden; /* Oculta elementos que se salen del contenedor */
+    }
+
+    /* Estilos del título principal "DistriExpress" */
+    .hero-title {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 7vw; /* Tamaño de fuente responsivo */
+        font-weight: 700;
+        color: #00f2a1; /* Verde elegante de tu paleta */
+        margin: 0;
+        padding: 0;
+        white-space: nowrap; /* Evita que el texto se parta en dos líneas */
+    }
+
+        /* Estilo para cada letra individualmente para poder animarlas */
+        .hero-title span {
+            display: inline-block;
+            opacity: 0; /* Empiezan invisibles */
+            transform: translateY(30px) scale(0.9); /* Empiezan ligeramente abajo y pequeñas */
+            animation: fadeInLetter 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+    /* Animación para las letras */
+    @@keyframes fadeInLetter {
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+</style>
+
+<div class="hero-container">
+    <h1 class="hero-title">
+        <!-- Cada letra está en un span con un retraso de animación para que aparezcan una por una -->
+        <span style="animation-delay: 0.1s">D</span>
+        <span style="animation-delay: 0.2s">i</span>
+        <span style="animation-delay: 0.3s">s</span>
+        <span style="animation-delay: 0.4s">t</span>
+        <span style="animation-delay: 0.5s">r</span>
+        <span style="animation-delay: 0.6s">i</span>
+        <span style="animation-delay: 0.7s">E</span>
+        <span style="animation-delay: 0.8s">x</span>
+        <span style="animation-delay: 0.9s">p</span>
+        <span style="animation-delay: 1.0s">r</span>
+        <span style="animation-delay: 1.1s">e</span>
+        <span style="animation-delay: 1.2s">s</span>
+        <span style="animation-delay: 1.3s">s</span>
+    </h1>
 </div>
