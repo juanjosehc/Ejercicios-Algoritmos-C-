@@ -1,0 +1,27 @@
+﻿/*
+    Paleta de Colores para el Dashboard
+    - Verde Esmeralda Oscuro: #004d40
+    - Verde Intermedio: #00796b
+    - Verde Azulado Oscuro: #006064
+    - Verde Azulado Intermedio: #00838f
+    - Acento Verde Claro (Gráficos): #4db6ac
+*/
+
+/* Estilos para las tarjetas de resumen */
+.card-summary-primary {
+    background: linear-gradient(45deg, #004d40, #00796b);
+    border: 1px solid #00796b;
+}
+
+.card-summary-secondary {
+    background: linear-gradient(45deg, #006064, #00838f);
+    border: 1px solid #00838f;
+}
+
+.card .card-title {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.card .card-text {
+    color: #ffffff;
+}

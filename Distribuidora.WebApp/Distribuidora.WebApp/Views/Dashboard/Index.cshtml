@@ -3,12 +3,15 @@
     ViewData["Title"] = "Dashboard";
 }
 
+<!-- Referencia a la nueva hoja de estilos -->
+<link rel="stylesheet" href="~/css/dashboard-styles.css" asp-append-version="true" />
+
 <h1 class="mb-4">@ViewData["Title"]</h1>
 
-<!-- Tarjetas de Resumen -->
+<!-- Tarjetas de Resumen con nuevas clases CSS -->
 <div class="row mb-4">
     <div class="col-md-6 mb-3">
-        <div class="card text-white bg-primary h-100">
+        <div class="card text-white card-summary-primary h-100">
             <div class="card-body">
                 <h5 class="card-title">Ventas Totales del Mes</h5>
                 <p class="card-text fs-4">@Model.VentasTotalesMes</p>
@@ -16,7 +19,7 @@
         </div>
     </div>
     <div class="col-md-6 mb-3">
-        <div class="card text-white bg-info h-100">
+        <div class="card text-white card-summary-secondary h-100">
             <div class="card-body">
                 <h5 class="card-title">Pedidos Totales del Mes</h5>
                 <p class="card-text fs-4">@Model.PedidosTotalesMes</p>
@@ -51,6 +54,9 @@
     <script>
         document.addEventListener('DOMContentLoaded', function () {
 
+            Chart.defaults.color = '#e1e3e5'; // Color de fuente para etiquetas y leyendas
+            Chart.defaults.borderColor = '#4d535c'; // Color de las líneas de la 
+
             // --- Cargar Gráfico de Barras desde el API Endpoint ---
             fetch('/Dashboard/VentasPorDiaSemanaData')
                 .then(response => response.json())
@@ -62,8 +68,8 @@
                             datasets: [{
                                 label: 'Total Vendido $',
                                 data: data.data,
-                                backgroundColor: 'rgba(54, 162, 235, 0.6)',
-                                borderColor: 'rgba(54, 162, 235, 1)',
+                                backgroundColor: 'rgba(77, 182, 172, 0.6)',
+                                borderColor: 'rgba(77, 182, 172, 1)',
                                 borderWidth: 1
                             }]
                         },
@@ -85,11 +91,11 @@
                                 label: 'Cantidad Vendida',
                                 data: data.data,
                                 backgroundColor: [
-                                    'rgba(255, 99, 132, 0.7)',
-                                    'rgba(54, 162, 235, 0.7)',
-                                    'rgba(255, 206, 86, 0.7)',
-                                    'rgba(75, 192, 192, 0.7)',
-                                    'rgba(153, 102, 255, 0.7)'
+                                    'rgb(0, 121, 107, 0.7',
+                                    'rgba(38, 166, 154, 0.7)',
+                                    'rgba(128, 203, 196, 0.7)',
+                                    'rgba(0, 77, 64, 0.7)',
+                                    'rgba(178, 223, 219, 0.7)'
                                 ]
                             }]
                         }
