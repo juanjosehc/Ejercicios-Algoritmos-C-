@@ -1,10 +1,10 @@
 ﻿@model Distribuidora.WebApp.Models.Pedido
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Detalles";
 }
 
-<h1>Details</h1>
+<h1>Detalles del Pedido</h1>
 
 <div>
     <h4>Pedido</h4>
@@ -91,6 +91,6 @@
 </div>
 <!-- FIN SECCIÓN DE PRODUCTOS -->
 <div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> 
-    <a asp-action="Index">Back to List</a>
+    <a asp-action="Edit" asp-route-id="@Model?.Id">Editar</a> 
+    <a asp-action="Index">Volver a la lista</a>
 </div>
