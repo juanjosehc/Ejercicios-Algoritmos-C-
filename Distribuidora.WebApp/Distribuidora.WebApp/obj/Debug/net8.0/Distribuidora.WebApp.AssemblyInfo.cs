@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Distribuidora.WebApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e65f0813a0af4380bd6b480b14a3bb39a3f51044")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d11ea9f705b093f8f8aa4daac2c5590d74f0e9bd")]
 [assembly: System.Reflection.AssemblyProductAttribute("Distribuidora.WebApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Distribuidora.WebApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

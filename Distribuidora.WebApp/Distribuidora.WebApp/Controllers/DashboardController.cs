@@ -1,95 +1,103 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using Distribuidora.WebApp.Data;
+using Distribuidora.WebApp.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Distribuidora.WebApp.Data;
+using System;
+using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
+using System.Threading.Tasks;
 
-[Authorize] // Protege todo el controlador para que solo usuarios autenticados puedan acceder.
-public class DashboardController : Controller
+namespace Distribuidora.WebApp.Controllers
 {
-    private readonly ApplicationDbContext _context;
-
-    public DashboardController(ApplicationDbContext context)
+    [Authorize]
+    public class DashboardController : Controller
     {
-        _context = context;
-    }
+        private readonly ApplicationDbContext _context;
 
-    // Este método devuelve la vista HTML principal del Dashboard.
-    public IActionResult Index()
-    {
-        return View();
-    }
+        public DashboardController(ApplicationDbContext context)
+        {
+            _context = context;
+        }
 
-    // --- MÉTODOS QUE DEVUELVEN DATOS (JSON) PARA LOS GRÁFICOS ---
+        // --- ACCIÓN PRINCIPAL: Devuelve la vista HTML ---
+        public async Task<IActionResult> Index()
+        {
+            var hoy = DateTime.Now;
+            var primerDiaDelMes = new DateTime(hoy.Year, hoy.Month, 1);
+            var primerDiaMesSiguiente = primerDiaDelMes.AddMonths(1);
 
-    [HttpGet]
-    public async Task<JsonResult> ResumenVentasMes()
-    {
-        var ventasQuery = _context.Ventas.Where(v => v.FechaVenta.Month == DateTime.Now.Month && v.FechaVenta.Year == DateTime.Now.Year);
+            var ventasMes = await _context.Ventas
+                .Where(v => v.FechaVenta >= primerDiaDelMes && v.FechaVenta < primerDiaMesSiguiente)
+                .SelectMany(v => v.VentaProductos)
+                .SumAsync(vp => vp.Cantidad * vp.PrecioUnitario);
 
-        var totalVentas = await ventasQuery.SumAsync(v => v.VentaProductos.Sum(vp => vp.Cantidad * vp.PrecioUnitario));
-        var totalPedidos = await _context.Pedidos.CountAsync(p => p.FechaEntrega.Month == DateTime.Now.Month);
+            var pedidosMes = await _context.Pedidos
+                .Where(p => p.FechaEntrega >= primerDiaDelMes && p.FechaEntrega < primerDiaMesSiguiente)
+                .CountAsync();
 
-        return Json(new { totalVentas = totalVentas.ToString("C"), totalPedidos });
-    }
+            var viewModel = new DashboardViewModel
+            {
+                VentasTotalesMes = ventasMes.ToString("C", new CultureInfo("es-CO")),
+                PedidosTotalesMes = pedidosMes
+            };
 
-    [HttpGet]
-    public async Task<JsonResult> VentasPorDiaSemana()
-    {
-        var ventas = await _context.Ventas
-            .Where(v => v.FechaVenta >= DateTime.Now.AddDays(-7)) // Ventas de los últimos 7 días
-            .ToListAsync();
+            return View(viewModel);
+        }
 
-        var data = ventas
-            .GroupBy(v => v.FechaVenta.DayOfWeek)
-            .Select(g => new {
-                Dia = g.Key.ToString(),
-                Total = g.Sum(v => v.VentaProductos.Sum(vp => vp.Cantidad * vp.PrecioUnitario))
-            })
-            .ToList();
+        // --- ENDPOINT DE API PARA GRÁFICO DE VENTAS POR DÍA ---
+        [HttpGet]
+        public async Task<JsonResult> VentasPorDiaSemanaData()
+        {
+            var hoy = DateTime.Now.Date;
+            var sieteDiasAtras = hoy.AddDays(-6);
 
-        // Ordenar los días de la semana correctamente
-        string[] diasOrdenados = { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" };
-        var resultadoOrdenado = diasOrdenados.Select(dia => new {
-            Dia = new CultureInfo("es-CO").DateTimeFormat.GetDayName((DayOfWeek)Enum.Parse(typeof(DayOfWeek), dia)), // Traducir a español
-            Total = data.FirstOrDefault(d => d.Dia == dia)?.Total ?? 0
-        }).ToList();
+            var ventas = await _context.Ventas
+                .Where(v => v.FechaVenta.Date >= sieteDiasAtras && v.FechaVenta.Date <= hoy)
+                .Select(v => new {
+                    Fecha = v.FechaVenta.Date,
+                    Total = v.VentaProductos.Sum(vp => vp.Cantidad * vp.PrecioUnitario)
+                })
+                .ToListAsync();
 
-        return Json(resultadoOrdenado);
-    }
+            var ventasPorFecha = ventas
+                .GroupBy(v => v.Fecha)
+                .ToDictionary(g => g.Key, g => g.Sum(v => v.Total));
 
-    [HttpGet]
-    public async Task<JsonResult> ProductosMasVendidos()
-    {
-        var data = await _context.VentaProductos
-            .Include(vp => vp.Producto)
-            .GroupBy(vp => vp.Producto.Nombre)
-            .Select(g => new {
-                Producto = g.Key,
-                Cantidad = g.Sum(vp => vp.Cantidad)
-            })
-            .OrderByDescending(item => item.Cantidad)
-            .Take(5) // Tomamos el Top 5
-            .ToListAsync();
+            var diasSemanaLabels = new List<string>();
+            var ventasSemanaData = new List<decimal>();
+            var cultura = new CultureInfo("es-CO");
 
-        return Json(data);
-    }
+            for (int i = 0; i < 7; i++)
+            {
+                var fecha = sieteDiasAtras.AddDays(i);
+                diasSemanaLabels.Add(cultura.DateTimeFormat.GetDayName(fecha.DayOfWeek));
+                ventasSemanaData.Add(ventasPorFecha.ContainsKey(fecha) ? ventasPorFecha[fecha] : 0);
+            }
 
-    [HttpGet]
-    public async Task<JsonResult> TopClientes()
-    {
-        var clientes = await _context.Ventas
-            .GroupBy(v => v.Cliente)
-            .Select(g => new {
-                Cliente = g.Key,
-                TotalComprado = g.Sum(v => v.VentaProductos.Sum(vp => vp.Cantidad * vp.PrecioUnitario))
-            })
-            .OrderByDescending(c => c.TotalComprado)
-            .ToListAsync();
+            return Json(new { labels = diasSemanaLabels, data = ventasSemanaData });
+        }
 
-        var topClientes = clientes.Take(5);
-        var bottomClientes = clientes.TakeLast(5);
+        // --- ENDPOINT DE API PARA GRÁFICO DE PRODUCTOS MÁS VENDIDOS ---
+        [HttpGet]
+        public async Task<JsonResult> ProductosMasVendidosData()
+        {
+            var data = await _context.VentaProductos
+                .GroupBy(vp => vp.Producto.Nombre)
+                .Select(g => new
+                {
+                    Producto = g.Key,
+                    Cantidad = g.Sum(vp => vp.Cantidad)
+                })
+                .OrderByDescending(item => item.Cantidad)
+                .Take(5)
+                .ToListAsync();
 
-        return Json(new { top = topClientes, bottom = bottomClientes });
+            var labels = data.Select(d => d.Producto).ToList();
+            var values = data.Select(d => d.Cantidad).ToList();
+
+            return Json(new { labels = labels, data = values });
+        }
     }
 }

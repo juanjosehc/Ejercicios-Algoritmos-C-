@@ -1,4 +1,5 @@
-﻿@{
+﻿@model Distribuidora.WebApp.ViewModels.DashboardViewModel
+@{
     ViewData["Title"] = "Dashboard";
 }
 
@@ -6,25 +7,25 @@
 
 <!-- Tarjetas de Resumen -->
 <div class="row mb-4">
-    <div class="col-md-6">
-        <div class="card text-white bg-primary">
+    <div class="col-md-6 mb-3">
+        <div class="card text-white bg-primary h-100">
             <div class="card-body">
                 <h5 class="card-title">Ventas Totales del Mes</h5>
-                <p class="card-text fs-4" id="totalVentasMes">Cargando...</p>
+                <p class="card-text fs-4">@Model.VentasTotalesMes</p>
             </div>
         </div>
     </div>
-    <div class="col-md-6">
-        <div class="card text-white bg-info">
+    <div class="col-md-6 mb-3">
+        <div class="card text-white bg-info h-100">
             <div class="card-body">
                 <h5 class="card-title">Pedidos Totales del Mes</h5>
-                <p class="card-text fs-4" id="totalPedidosMes">Cargando...</p>
+                <p class="card-text fs-4">@Model.PedidosTotalesMes</p>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Contenedores de Gráficos -->
+<!-- Gráficos -->
 <div class="row">
     <div class="col-lg-8 mb-4">
         <div class="card">
@@ -44,84 +45,45 @@
     </div>
 </div>
 
-<!-- Contenedores de Top Clientes -->
-<div class="row">
-    <div class="col-md-6 mb-4">
-        <div class="card">
-            <div class="card-header">Top 5 Clientes (Mayor Compra)</div>
-            <div class="card-body">
-                <ul class="list-group" id="topClientesList"></ul>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-6 mb-4">
-        <div class="card">
-            <div class="card-header">Clientes con Menor Compra</div>
-            <div class="card-body">
-                <ul class="list-group" id="bottomClientesList"></ul>
-            </div>
-        </div>
-    </div>
-</div>
-
 
 @section Scripts {
-    <script src="[https://cdn.jsdelivr.net/npm/chart.js](https://cdn.jsdelivr.net/npm/chart.js)"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
-        // Este script se ejecutará cuando la página se haya cargado completamente.
         document.addEventListener('DOMContentLoaded', function () {
 
-            // --- 1. Cargar Resumen de Tarjetas ---
-            fetch('/Dashboard/ResumenVentasMes')
+            // --- Cargar Gráfico de Barras desde el API Endpoint ---
+            fetch('/Dashboard/VentasPorDiaSemanaData')
                 .then(response => response.json())
                 .then(data => {
-                    document.getElementById('totalVentasMes').textContent = data.totalVentas;
-                    document.getElementById('totalPedidosMes').textContent = data.totalPedidos;
-                });
-
-            // --- 2. Gráfico de Barras: Ventas por Día de la Semana ---
-            fetch('/Dashboard/VentasPorDiaSemana')
-                .then(response => response.json())
-                .then(data => {
-                    const labels = data.map(item => item.dia);
-                    const values = data.map(item => item.total);
-
                     new Chart(document.getElementById('ventasDiaSemanaChart'), {
                         type: 'bar',
                         data: {
-                            labels: labels,
+                            labels: data.labels,
                             datasets: [{
                                 label: 'Total Vendido $',
-                                data: values,
+                                data: data.data,
                                 backgroundColor: 'rgba(54, 162, 235, 0.6)',
                                 borderColor: 'rgba(54, 162, 235, 1)',
                                 borderWidth: 1
                             }]
                         },
                         options: {
-                            scales: {
-                                y: {
-                                    beginAtZero: true
-                                }
-                            }
+                            scales: { y: { beginAtZero: true } }
                         }
                     });
                 });
 
-            // --- 3. Gráfico Circular: Productos Más Vendidos ---
-            fetch('/Dashboard/ProductosMasVendidos')
+            // --- Cargar Gráfico Circular desde el API Endpoint ---
+            fetch('/Dashboard/ProductosMasVendidosData')
                 .then(response => response.json())
                 .then(data => {
-                    const labels = data.map(item => item.producto);
-                    const values = data.map(item => item.cantidad);
-
                     new Chart(document.getElementById('productosMasVendidosChart'), {
-                        type: 'doughnut', // Gráfico de dona (similar a circular)
+                        type: 'doughnut',
                         data: {
-                            labels: labels,
+                            labels: data.labels,
                             datasets: [{
                                 label: 'Cantidad Vendida',
-                                data: values,
+                                data: data.data,
                                 backgroundColor: [
                                     'rgba(255, 99, 132, 0.7)',
                                     'rgba(54, 162, 235, 0.7)',
@@ -131,40 +93,6 @@
                                 ]
                             }]
                         }
-                    });
-                });
-
-            // --- 4. Listas de Top/Bottom Clientes ---
-            fetch('/Dashboard/TopClientes')
-                .then(response => response.json())
-                .then(data => {
-                    const topList = document.getElementById('topClientesList');
-                    const bottomList = document.getElementById('bottomClientesList');
-                    topList.innerHTML = ''; // Limpiar
-                    bottomList.innerHTML = ''; // Limpiar
-
-                    // Llenar lista de mejores clientes
-                    data.top.forEach(cliente => {
-                        const li = document.createElement('li');
-                        li.className = 'list-group-item d-flex justify-content-between align-items-center';
-                        li.textContent = cliente.cliente;
-                        const badge = document.createElement('span');
-                        badge.className = 'badge bg-success rounded-pill text-white';
-                        badge.textContent = cliente.totalComprado.toLocaleString('es-CO', { style: 'currency', currency: 'COP' });
-                        li.appendChild(badge);
-                        topList.appendChild(li);
-                    });
-
-                    // Llenar lista de peores clientes
-                    data.bottom.forEach(cliente => {
-                        const li = document.createElement('li');
-                        li.className = 'list-group-item d-flex justify-content-between align-items-center';
-                        li.textContent = cliente.cliente;
-                         const badge = document.createElement('span');
-                        badge.className = 'badge bg-warning rounded-pill';
-                        badge.textContent = cliente.totalComprado.toLocaleString('es-CO', { style: 'currency', currency: 'COP' });
-                        li.appendChild(badge);
-                        bottomList.appendChild(li);
                     });
                 });
         });
